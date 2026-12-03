@@ -1,8 +1,8 @@
 /* One Flow DS v2 — токены. СГЕНЕРИРОВАНО из references/tokens.json (scripts/build-tokens.mjs), руками не править.
-   Источник: Figma tlHFo5v7I0fXFxtlAApApw «design systems v2», выгрузка 2026-11-17.
+   Источник: Figma tlHFo5v7I0fXFxtlAApApw «design systems v2», выгрузка 2026-12-02.
    Тема: по системе; принудительно <html data-theme="light|dark">; повышенный контраст: data-contrast="more" или системная настройка.
    Тёмный или светлый остров внутри страницы: data-theme на любом элементе.
-   Бренд клиента (white-label): <html data-brand="client-example"> — только на корне.
+   Цвета под клиента не меняются (решение владельца DS, 2026-11-24): клиента показывают логотип и название.
    Шрифты: <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"> */
 
 :root {
@@ -93,7 +93,7 @@
   --palette-app-indigo: #6366f1;
   --palette-danger-fill: #dc3045;
   --palette-neutral-550: #626f86;
-  /* brand — шкала бренда (режим One Flow); клиент: <html data-brand="client-example"> */
+  /* brand — шкала бренда: в продукте всегда режим One Flow, цвета под клиента не меняются */
   --brand-50: var(--palette-blue-50);
   --brand-100: var(--palette-blue-100);
   --brand-200: var(--palette-blue-200);
@@ -187,16 +187,16 @@
   --font-line-height-web-headline: 26px;
   --font-size-web-body: 16px;
   --font-line-height-web-body: 24px;
-  --font-size-web-callout: 15px;
-  --font-line-height-web-callout: 22px;
+  --font-size-web-callout: 16px;
+  --font-line-height-web-callout: 24px;
   --font-size-web-subheadline: 14px;
   --font-line-height-web-subheadline: 20px;
-  --font-size-web-footnote: 13px;
-  --font-line-height-web-footnote: 18px;
+  --font-size-web-footnote: 14px;
+  --font-line-height-web-footnote: 20px;
   --font-size-web-caption-1: 12px;
   --font-line-height-web-caption-1: 16px;
-  --font-size-web-caption-2: 11px;
-  --font-line-height-web-caption-2: 14px;
+  --font-size-web-caption-2: 12px;
+  --font-line-height-web-caption-2: 16px;
   --font-size-web-m-display: 44px;
   --font-line-height-web-m-display: 48px;
   --font-size-web-m-large-title: 34px;
@@ -207,42 +207,42 @@
   --font-line-height-web-m-title-2: 30px;
   --font-size-web-m-title-3: 20px;
   --font-line-height-web-m-title-3: 26px;
-  --font-size-web-m-headline: 17px;
+  --font-size-web-m-headline: 18px;
   --font-line-height-web-m-headline: 24px;
   --font-size-web-m-body: 16px;
   --font-line-height-web-m-body: 24px;
-  --font-size-web-m-callout: 15px;
-  --font-line-height-web-m-callout: 22px;
+  --font-size-web-m-callout: 16px;
+  --font-line-height-web-m-callout: 24px;
   --font-size-web-m-subheadline: 14px;
   --font-line-height-web-m-subheadline: 20px;
-  --font-size-web-m-footnote: 13px;
-  --font-line-height-web-m-footnote: 18px;
+  --font-size-web-m-footnote: 14px;
+  --font-line-height-web-m-footnote: 20px;
   --font-size-web-m-caption-1: 12px;
   --font-line-height-web-m-caption-1: 16px;
-  --font-size-web-m-caption-2: 11px;
-  --font-line-height-web-m-caption-2: 14px;
+  --font-size-web-m-caption-2: 12px;
+  --font-line-height-web-m-caption-2: 16px;
   --font-size-app-large-title: 34px;
-  --font-line-height-app-large-title: 41px;
+  --font-line-height-app-large-title: 40px;
   --font-size-app-title-1: 28px;
   --font-line-height-app-title-1: 34px;
   --font-size-app-title-2: 22px;
   --font-line-height-app-title-2: 28px;
   --font-size-app-title-3: 20px;
-  --font-line-height-app-title-3: 25px;
-  --font-size-app-headline: 17px;
-  --font-line-height-app-headline: 22px;
-  --font-size-app-body: 17px;
+  --font-line-height-app-title-3: 26px;
+  --font-size-app-headline: 18px;
+  --font-line-height-app-headline: 24px;
+  --font-size-app-body: 16px;
   --font-line-height-app-body: 22px;
   --font-size-app-callout: 16px;
-  --font-line-height-app-callout: 21px;
-  --font-size-app-subheadline: 15px;
+  --font-line-height-app-callout: 22px;
+  --font-size-app-subheadline: 14px;
   --font-line-height-app-subheadline: 20px;
-  --font-size-app-footnote: 13px;
-  --font-line-height-app-footnote: 18px;
+  --font-size-app-footnote: 14px;
+  --font-line-height-app-footnote: 20px;
   --font-size-app-caption-1: 12px;
   --font-line-height-app-caption-1: 16px;
-  --font-size-app-caption-2: 11px;
-  --font-line-height-app-caption-2: 13px;
+  --font-size-app-caption-2: 12px;
+  --font-line-height-app-caption-2: 16px;
   /* root/brand — роли шкалы бренда */
   --root-brand-100: var(--brand-100);
   --root-brand-200: var(--brand-200);
@@ -255,20 +255,6 @@
   --root-brand-800: var(--brand-800);
   --root-brand-900: var(--brand-900);
   --root-brand-950: var(--brand-950);
-}
-
-[data-brand="client-example"] {
-  --brand-50: #e7fbf5;
-  --brand-100: #dcf9f0;
-  --brand-200: #97edd3;
-  --brand-300: #45dcae;
-  --brand-400: #27bd90;
-  --brand-500: #139b73;
-  --brand-600: #0d815e;
-  --brand-700: #0c694d;
-  --brand-800: #0d5841;
-  --brand-900: #0c3a2c;
-  --brand-950: #08231b;
 }
 
 @media (max-width: 1023px) {

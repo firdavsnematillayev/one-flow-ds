@@ -28,7 +28,6 @@ const slug = n => n.replace(/\//g, '-');
 const roles = Object.keys(T.colors).filter(n => !n.startsWith('opacity/'));
 const expected = {};
 for (const i of [0, 1, 2, 3]) expected[i] = Object.fromEntries(roles.map(n => ['--' + slug(n), resolve(mode(val(T.colors[n]), i), i)]));
-expected.brand = Object.fromEntries(roles.map(n => ['--' + slug(n), resolve(mode(val(T.colors[n]), 0), 0, 1)]));
 
 const groups = { surface: [], label: [], outline: [], chart: [], shadow: [] };
 for (const n of roles) { if (n.startsWith('root/')) continue; const g = n.split('/')[0]; (groups[g] ||= []).push(n); }
@@ -157,12 +156,12 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
 
 <script>
 const EXPECTED = ${JSON.stringify(expected)};
-const MODES = [[{theme:'light'}, 0], [{theme:'dark'}, 1], [{theme:'light', contrast:'more'}, 2], [{theme:'dark', contrast:'more'}, 3], [{theme:'light', brand:'client-example'}, 'brand']];
+const MODES = [[{theme:'light'}, 0], [{theme:'dark'}, 1], [{theme:'light', contrast:'more'}, 2], [{theme:'dark', contrast:'more'}, 3]];
 const de = document.documentElement;
-function apply(a) { for (const k of ['theme','contrast','brand']) { if (a[k]) de.setAttribute('data-' + k, a[k]); else de.removeAttribute('data-' + k); } }
+function apply(a) { for (const k of ['theme','contrast']) { if (a[k]) de.setAttribute('data-' + k, a[k]); else de.removeAttribute('data-' + k); } }
 function norm(v) { v = v.trim().toLowerCase(); return v; }
 function run() {
-  const saved = { theme: de.getAttribute('data-theme'), contrast: de.getAttribute('data-contrast'), brand: de.getAttribute('data-brand') };
+  const saved = { theme: de.getAttribute('data-theme'), contrast: de.getAttribute('data-contrast') };
   const fails = []; let checked = 0;
   for (const [attrs, key] of MODES) {
     apply(attrs); const cs = getComputedStyle(de);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tokens.json → assets/tokens.css + assets/typography.css. Без зависимостей, Node 18+.
+// tokens.json → assets/tokens.css + assets/typography.css + assets/motion.css. Без зависимостей, Node 18+.
 //   node scripts/build-tokens.mjs          собрать CSS
 //   node scripts/build-tokens.mjs --hash   контрольная сумма tokens.json (сверка с export-tokens.figma.js)
 // Имена CSS-переменных = имена в Figma, «/» → «-»: colors/surface/page → --surface-page,
@@ -15,7 +15,7 @@ const T = JSON.parse(raw);
 if (process.argv.includes('--hash')) {
   const s = JSON.stringify(T); let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  console.log(h.toString(16), s.length); process.exit(0);
+  console.log(h.toString(16).padStart(8, '0'), s.length); process.exit(0);
 }
 
 const slug = n => n.replace(/\//g, '-').replace(/\s+/g, '-');
@@ -34,7 +34,7 @@ const block = (sel, lines) => `${sel} {\n${lines.join('\n')}\n}`;
 const prim = [];
 prim.push('  /* palette — сырые шкалы, в макетах и коде не использовать напрямую */');
 for (const [n, e] of Object.entries(T.palette)) prim.push(decl(cssName('palette', n), ref(val(e))));
-prim.push('  /* brand — шкала бренда (режим One Flow); клиент: <html data-brand="client-example"> */');
+prim.push('  /* brand — шкала бренда: в продукте всегда режим One Flow, цвета под клиента не меняются */');
 for (const [n, e] of Object.entries(T.brand)) prim.push(decl(cssName('brand', n), ref(mode(val(e), 0))));
 prim.push('  /* size */');
 for (const [n, e] of Object.entries(T.size)) prim.push(decl(cssName('size', n), ref(val(e), 'px')));
@@ -100,12 +100,10 @@ let css = `/* One Flow DS v2 — токены. СГЕНЕРИРОВАНО из r
    Источник: ${T.meta.source}, выгрузка ${T.meta.exported}.
    Тема: по системе; принудительно <html data-theme="light|dark">; повышенный контраст: data-contrast="more" или системная настройка.
    Тёмный или светлый остров внутри страницы: data-theme на любом элементе.
-   Бренд клиента (white-label): <html data-brand="client-example"> — только на корне.
+   Цвета под клиента не меняются (решение владельца DS, 2026-11-24): клиента показывают логотип и название.
    Шрифты: <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"> */
 
 ${block(':root', [...prim, '  /* root/brand — роли шкалы бренда */', ...rootBrand])}
-
-${block('[data-brand="client-example"]', Object.entries(T.brand).map(([n, e]) => decl(cssName('brand', n), ref(mode(val(e), 1)))))}
 
 @media (max-width: 1023px) {
 ${block('  :root', layoutMode(1).map(l => '  ' + l))}
@@ -147,7 +145,48 @@ for (const [n, s] of Object.entries(T.text)) {
   ty += `/* ${n} — ${s.desc} */\n.text-${k} { font: var(--text-${k}); letter-spacing: var(--tracking-${k});${s.case === 'UPPER' ? ' text-transform: uppercase;' : ''}${s.font === 'JetBrains Mono' ? ' font-variant-numeric: tabular-nums;' : ''} }\n`;
 }
 
+// ---------- motion.css: стили анимации Figma Motion ----------
+// Имя стиля «Motion/Enter/Pop in · quick 200» → переменная --motion-enter-pop-in, кадры of-motion-pop-in, атрибут data-motion="pop-in".
+const A = T.animations || {};
+const animKey = n => { const [, group, rest] = n.split('/'); const name = rest.split(' · ')[0]; return { group: slug(group.toLowerCase()), name: slug(name.toLowerCase()) }; };
+const SIDE = { bottom: d => `translateY(${d}px)`, top: d => `translateY(-${d}px)`, right: d => `translateX(${d}px)`, left: d => `translateX(-${d}px)` };
+const frame = parts => {
+  const o = [], tf = [];
+  for (const p of parts) {
+    if (p.part === 'opacity') o.push(`opacity: ${p.from / 100};`);
+    else if (p.part === 'scale') tf.push(`scale(${p.from / 100})`);
+    else if (p.part === 'position') tf.push(SIDE[p.side](p.distance));
+    else if (p.part === 'text-stagger') { if ('opacity' in p) o.push(`opacity: ${p.opacity / 100};`); if (p.distance) tf.push(SIDE[p.side](p.distance)); if (p.blur) o.push(`filter: blur(${p.blur}px);`); }
+    else throw new Error('build-tokens: неизвестная часть стиля анимации «' + p.part + '» — добавить в scripts/build-tokens.mjs');
+  }
+  if (tf.length) o.push(`transform: ${tf.join(' ')};`);
+  return o.join(' ');
+};
+const WHERE = { // из доски motion (DS2), таблица «Стили анимации»
+  'fade-in': 'подсказка, текст в кнопке после загрузки', 'pop-in': 'меню, поповер, список выбора, календарь', 'rise': 'тост, окно, новый пост, карточки ленты (шаг 60 ms)',
+  'slide-from-right': 'шторка, панель фильтров', 'content-in': 'контент вместо скелетона, смена страницы',
+  'fade-out': 'уход подсказки', 'pop-out': 'закрытие меню, поповера, списка выбора', 'sink': 'закрытие окна, тоста', 'slide-to-right': 'закрытие шторки, панели фильтров',
+  'name-reveal': 'только моменты бренда: заставка, видео — одна буква; буквы идут слева направо, всего 750 ms, перекрытие 50 %'
+};
+let mo = `/* One Flow DS v2 — стили анимации (Figma Motion, группа Motion/…). СГЕНЕРИРОВАНО из references/tokens.json, руками не править.
+   Подключать после tokens.css. На стиль: переменная --motion-<группа>-<имя> (готовое значение animation), кадры of-motion-<имя>
+   и атрибут data-motion="<имя>". Появление: кадр «откуда» → своё место. Уход: своё место → кадр «куда»; после ухода элемент прячут (hidden).
+   Длительность и кривая — из токенов motion, вручную не подбираются. assets/kit.js ставит data-motion сам: меню и поповеры — pop-in / pop-out,
+   окно и диалог — rise / sink, шторка — slide-from-right / slide-to-right. */
+
+:root {
+`;
+const dur = d => typeof d === 'number' ? d + 'ms' : ref(d), keyframes = [], attrs = [];
+for (const [n, a] of Object.entries(A)) {
+  const { group, name } = animKey(n); const out = a.parts.every(p => p.dir === 'out');
+  mo += `  --motion-${group}-${name}: of-motion-${name} ${dur(a.duration)} ${ref(a.easing)} ${out ? 'forwards' : 'backwards'}; /* ${n} — ${WHERE[name] || ''} */\n`;
+  keyframes.push(`@keyframes of-motion-${name} { ${out ? 'to' : 'from'} { ${frame(a.parts)} } }`);
+  if (group !== 'brand') attrs.push(`[data-motion="${name}"] { animation: var(--motion-${group}-${name}); }`);
+}
+mo += `}\n\n${keyframes.join('\n')}\n\n${attrs.join('\n')}\n\n/* «Уменьшить движение»: без перемещений — сразу финальный кадр */\n@media (prefers-reduced-motion: reduce) {\n  [data-motion] { animation: none; }\n}\n`;
+
 mkdirSync(join(root, 'assets'), { recursive: true });
+writeFileSync(join(root, 'assets/motion.css'), mo);
 writeFileSync(join(root, 'assets/tokens.css'), css);
 writeFileSync(join(root, 'assets/typography.css'), ty);
-console.log('tokens.css', css.length, 'typography.css', ty.length, 'colors', Object.keys(T.colors).length, 'text', Object.keys(T.text).length);
+console.log('tokens.css', css.length, 'typography.css', ty.length, 'motion.css', mo.length, 'animations', Object.keys(A).length, 'colors', Object.keys(T.colors).length, 'text', Object.keys(T.text).length);

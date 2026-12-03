@@ -4,10 +4,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 /* One Flow DS v2 — токены. СГЕНЕРИРОВАНО из references/tokens.json (scripts/build-tokens.mjs), руками не править.
-   Источник: Figma tlHFo5v7I0fXFxtlAApApw «design systems v2», выгрузка 2026-11-17.
+   Источник: Figma tlHFo5v7I0fXFxtlAApApw «design systems v2», выгрузка 2026-12-02.
    Тема: по системе; принудительно <html data-theme="light|dark">; повышенный контраст: data-contrast="more" или системная настройка.
    Тёмный или светлый остров внутри страницы: data-theme на любом элементе.
-   Бренд клиента (white-label): <html data-brand="client-example"> — только на корне.
+   Цвета под клиента не меняются (решение владельца DS, 2026-11-24): клиента показывают логотип и название.
    Шрифты: <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"> */
 
 :root {
@@ -98,7 +98,7 @@
   --palette-app-indigo: #6366f1;
   --palette-danger-fill: #dc3045;
   --palette-neutral-550: #626f86;
-  /* brand — шкала бренда (режим One Flow); клиент: <html data-brand="client-example"> */
+  /* brand — шкала бренда: в продукте всегда режим One Flow, цвета под клиента не меняются */
   --brand-50: var(--palette-blue-50);
   --brand-100: var(--palette-blue-100);
   --brand-200: var(--palette-blue-200);
@@ -192,16 +192,16 @@
   --font-line-height-web-headline: 26px;
   --font-size-web-body: 16px;
   --font-line-height-web-body: 24px;
-  --font-size-web-callout: 15px;
-  --font-line-height-web-callout: 22px;
+  --font-size-web-callout: 16px;
+  --font-line-height-web-callout: 24px;
   --font-size-web-subheadline: 14px;
   --font-line-height-web-subheadline: 20px;
-  --font-size-web-footnote: 13px;
-  --font-line-height-web-footnote: 18px;
+  --font-size-web-footnote: 14px;
+  --font-line-height-web-footnote: 20px;
   --font-size-web-caption-1: 12px;
   --font-line-height-web-caption-1: 16px;
-  --font-size-web-caption-2: 11px;
-  --font-line-height-web-caption-2: 14px;
+  --font-size-web-caption-2: 12px;
+  --font-line-height-web-caption-2: 16px;
   --font-size-web-m-display: 44px;
   --font-line-height-web-m-display: 48px;
   --font-size-web-m-large-title: 34px;
@@ -212,42 +212,42 @@
   --font-line-height-web-m-title-2: 30px;
   --font-size-web-m-title-3: 20px;
   --font-line-height-web-m-title-3: 26px;
-  --font-size-web-m-headline: 17px;
+  --font-size-web-m-headline: 18px;
   --font-line-height-web-m-headline: 24px;
   --font-size-web-m-body: 16px;
   --font-line-height-web-m-body: 24px;
-  --font-size-web-m-callout: 15px;
-  --font-line-height-web-m-callout: 22px;
+  --font-size-web-m-callout: 16px;
+  --font-line-height-web-m-callout: 24px;
   --font-size-web-m-subheadline: 14px;
   --font-line-height-web-m-subheadline: 20px;
-  --font-size-web-m-footnote: 13px;
-  --font-line-height-web-m-footnote: 18px;
+  --font-size-web-m-footnote: 14px;
+  --font-line-height-web-m-footnote: 20px;
   --font-size-web-m-caption-1: 12px;
   --font-line-height-web-m-caption-1: 16px;
-  --font-size-web-m-caption-2: 11px;
-  --font-line-height-web-m-caption-2: 14px;
+  --font-size-web-m-caption-2: 12px;
+  --font-line-height-web-m-caption-2: 16px;
   --font-size-app-large-title: 34px;
-  --font-line-height-app-large-title: 41px;
+  --font-line-height-app-large-title: 40px;
   --font-size-app-title-1: 28px;
   --font-line-height-app-title-1: 34px;
   --font-size-app-title-2: 22px;
   --font-line-height-app-title-2: 28px;
   --font-size-app-title-3: 20px;
-  --font-line-height-app-title-3: 25px;
-  --font-size-app-headline: 17px;
-  --font-line-height-app-headline: 22px;
-  --font-size-app-body: 17px;
+  --font-line-height-app-title-3: 26px;
+  --font-size-app-headline: 18px;
+  --font-line-height-app-headline: 24px;
+  --font-size-app-body: 16px;
   --font-line-height-app-body: 22px;
   --font-size-app-callout: 16px;
-  --font-line-height-app-callout: 21px;
-  --font-size-app-subheadline: 15px;
+  --font-line-height-app-callout: 22px;
+  --font-size-app-subheadline: 14px;
   --font-line-height-app-subheadline: 20px;
-  --font-size-app-footnote: 13px;
-  --font-line-height-app-footnote: 18px;
+  --font-size-app-footnote: 14px;
+  --font-line-height-app-footnote: 20px;
   --font-size-app-caption-1: 12px;
   --font-line-height-app-caption-1: 16px;
-  --font-size-app-caption-2: 11px;
-  --font-line-height-app-caption-2: 13px;
+  --font-size-app-caption-2: 12px;
+  --font-line-height-app-caption-2: 16px;
   /* root/brand — роли шкалы бренда */
   --root-brand-100: var(--brand-100);
   --root-brand-200: var(--brand-200);
@@ -260,20 +260,6 @@
   --root-brand-800: var(--brand-800);
   --root-brand-900: var(--brand-900);
   --root-brand-950: var(--brand-950);
-}
-
-[data-brand="client-example"] {
-  --brand-50: #e7fbf5;
-  --brand-100: #dcf9f0;
-  --brand-200: #97edd3;
-  --brand-300: #45dcae;
-  --brand-400: #27bd90;
-  --brand-500: #139b73;
-  --brand-600: #0d815e;
-  --brand-700: #0c694d;
-  --brand-800: #0d5841;
-  --brand-900: #0c3a2c;
-  --brand-950: #08231b;
 }
 
 @media (max-width: 1023px) {
@@ -1144,7 +1130,7 @@
   --tracking-web-body-medium: 0em;
   --text-web-body-semibold: 600 16px/24px var(--font-family-body);
   --tracking-web-body-semibold: 0em;
-  --text-web-callout: 400 15px/22px var(--font-family-body);
+  --text-web-callout: 400 16px/24px var(--font-family-body);
   --tracking-web-callout: 0em;
   --text-web-subheadline: 400 14px/20px var(--font-family-body);
   --tracking-web-subheadline: 0em;
@@ -1152,13 +1138,13 @@
   --tracking-web-subheadline-medium: 0em;
   --text-web-subheadline-semibold: 600 14px/20px var(--font-family-body);
   --tracking-web-subheadline-semibold: 0em;
-  --text-web-footnote: 400 13px/18px var(--font-family-body);
+  --text-web-footnote: 400 14px/20px var(--font-family-body);
   --tracking-web-footnote: 0em;
   --text-web-caption-1: 500 12px/16px var(--font-family-body);
   --tracking-web-caption-1: 0.01em;
   --text-web-caption-1-semibold: 600 12px/16px var(--font-family-body);
   --tracking-web-caption-1-semibold: 0.01em;
-  --text-web-caption-2: 500 11px/14px var(--font-family-body);
+  --text-web-caption-2: 500 12px/16px var(--font-family-body);
   --tracking-web-caption-2: 0.02em;
   --text-web-overline: 500 12px/16px var(--font-family-mono);
   --tracking-web-overline: 0.08em;
@@ -1172,41 +1158,41 @@
   --tracking-web-m-title-2: -0.015em;
   --text-web-m-title-3: 600 20px/26px var(--font-family-heading);
   --tracking-web-m-title-3: -0.01em;
-  --text-web-m-headline: 600 17px/24px var(--font-family-heading);
+  --text-web-m-headline: 600 18px/24px var(--font-family-heading);
   --tracking-web-m-headline: 0em;
   --text-web-m-body: 400 16px/24px var(--font-family-body);
   --tracking-web-m-body: 0em;
-  --text-web-m-callout: 400 15px/22px var(--font-family-body);
+  --text-web-m-callout: 400 16px/24px var(--font-family-body);
   --tracking-web-m-callout: 0em;
   --text-web-m-subheadline: 400 14px/20px var(--font-family-body);
   --tracking-web-m-subheadline: 0em;
-  --text-web-m-footnote: 400 13px/18px var(--font-family-body);
+  --text-web-m-footnote: 400 14px/20px var(--font-family-body);
   --tracking-web-m-footnote: 0em;
   --text-web-m-caption-1: 500 12px/16px var(--font-family-body);
   --tracking-web-m-caption-1: 0.01em;
-  --text-web-m-caption-2: 500 11px/14px var(--font-family-body);
+  --text-web-m-caption-2: 500 12px/16px var(--font-family-body);
   --tracking-web-m-caption-2: 0.02em;
-  --text-app-large-title: 700 34px/41px var(--font-family-heading);
+  --text-app-large-title: 700 34px/40px var(--font-family-heading);
   --tracking-app-large-title: -0.02em;
   --text-app-title-1: 700 28px/34px var(--font-family-heading);
   --tracking-app-title-1: -0.015em;
   --text-app-title-2: 700 22px/28px var(--font-family-heading);
   --tracking-app-title-2: -0.01em;
-  --text-app-title-3: 600 20px/25px var(--font-family-heading);
+  --text-app-title-3: 600 20px/26px var(--font-family-heading);
   --tracking-app-title-3: -0.005em;
-  --text-app-headline: 600 17px/22px var(--font-family-heading);
+  --text-app-headline: 600 18px/24px var(--font-family-heading);
   --tracking-app-headline: 0em;
-  --text-app-body: 400 17px/22px var(--font-family-body);
+  --text-app-body: 400 16px/22px var(--font-family-body);
   --tracking-app-body: 0em;
-  --text-app-callout: 400 16px/21px var(--font-family-body);
+  --text-app-callout: 400 16px/22px var(--font-family-body);
   --tracking-app-callout: 0em;
-  --text-app-subheadline: 400 15px/20px var(--font-family-body);
+  --text-app-subheadline: 400 14px/20px var(--font-family-body);
   --tracking-app-subheadline: 0em;
-  --text-app-footnote: 400 13px/18px var(--font-family-body);
+  --text-app-footnote: 400 14px/20px var(--font-family-body);
   --tracking-app-footnote: 0em;
   --text-app-caption-1: 500 12px/16px var(--font-family-body);
   --tracking-app-caption-1: 0.01em;
-  --text-app-caption-2: 500 11px/13px var(--font-family-body);
+  --text-app-caption-2: 500 12px/16px var(--font-family-body);
   --tracking-app-caption-2: 0.02em;
   --text-mono-title-2: 700 28px/36px var(--font-family-mono);
   --tracking-mono-title-2: 0em;
@@ -1224,7 +1210,7 @@
   --tracking-mono-caption-1: 0em;
   --text-mono-caption-1-medium: 500 12px/16px var(--font-family-mono);
   --tracking-mono-caption-1-medium: 0em;
-  --text-mono-caption-2: 500 11px/14px var(--font-family-mono);
+  --text-mono-caption-2: 500 12px/16px var(--font-family-mono);
   --tracking-mono-caption-2: 0em;
 }
 
@@ -1384,7 +1370,7 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
     <div>
       <div class="text-web-overline" style="color:var(--label-brand-brand)">One Flow · DS v2</div>
       <h1 class="text-web-title-1" style="margin:var(--space-4) 0 0">Токены и шрифты</h1>
-      <p class="text-web-callout">Выгрузка из Figma «design systems v2», 2026-11-17. Всё на этой странице нарисовано только этими токенами.</p>
+      <p class="text-web-callout">Выгрузка из Figma «design systems v2», 2026-12-02. Всё на этой странице нарисовано только этими токенами.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:var(--space-8);align-items:flex-end">
       <span class="test" id="test">Проверка…</span>
@@ -1447,7 +1433,7 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
   <div class="text-web-body-medium tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-body-semibold</code><small>Onest SemiBold · 16/24 · 0%</small></div>
   <div class="text-web-body-semibold tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-callout</code><small>Onest Regular · 15/22 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-callout</code><small>Onest Regular · 16/24 · 0%</small></div>
   <div class="text-web-callout tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-subheadline</code><small>Onest Regular · 14/20 · 0%</small></div>
   <div class="text-web-subheadline tsample">Объяснительная за опоздание</div></div>
@@ -1455,13 +1441,13 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
   <div class="text-web-subheadline-medium tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-subheadline-semibold</code><small>Onest SemiBold · 14/20 · 0%</small></div>
   <div class="text-web-subheadline-semibold tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-footnote</code><small>Onest Regular · 13/18 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-footnote</code><small>Onest Regular · 14/20 · 0%</small></div>
   <div class="text-web-footnote tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-caption-1</code><small>Onest Medium · 12/16 · 1%</small></div>
   <div class="text-web-caption-1 tsample">Опоздание 40 мин</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-caption-1-semibold</code><small>Onest SemiBold · 12/16 · 1%</small></div>
   <div class="text-web-caption-1-semibold tsample">Опоздание 40 мин</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-caption-2</code><small>Onest Medium · 11/14 · 2%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-caption-2</code><small>Onest Medium · 12/16 · 2%</small></div>
   <div class="text-web-caption-2 tsample">Опоздание 40 мин</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-overline</code><small>JetBrains Mono Medium · 12/16 · 8% · UPPER</small></div>
   <div class="text-web-overline tsample">Опоздание 40 мин</div></div>
@@ -1475,41 +1461,41 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
   <div class="text-web-m-title-2 tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-m-title-3</code><small>Onest SemiBold · 20/26 · -1%</small></div>
   <div class="text-web-m-title-3 tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-m-headline</code><small>Onest SemiBold · 17/24 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-m-headline</code><small>Onest SemiBold · 18/24 · 0%</small></div>
   <div class="text-web-m-headline tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-m-body</code><small>Onest Regular · 16/24 · 0%</small></div>
   <div class="text-web-m-body tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-m-callout</code><small>Onest Regular · 15/22 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-m-callout</code><small>Onest Regular · 16/24 · 0%</small></div>
   <div class="text-web-m-callout tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-m-subheadline</code><small>Onest Regular · 14/20 · 0%</small></div>
   <div class="text-web-m-subheadline tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-m-footnote</code><small>Onest Regular · 13/18 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-m-footnote</code><small>Onest Regular · 14/20 · 0%</small></div>
   <div class="text-web-m-footnote tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-web-m-caption-1</code><small>Onest Medium · 12/16 · 1%</small></div>
   <div class="text-web-m-caption-1 tsample">Опоздание 40 мин</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-web-m-caption-2</code><small>Onest Medium · 11/14 · 2%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-web-m-caption-2</code><small>Onest Medium · 12/16 · 2%</small></div>
   <div class="text-web-m-caption-2 tsample">Опоздание 40 мин</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-large-title</code><small>Onest Bold · 34/41 · -2%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-large-title</code><small>Onest Bold · 34/40 · -2%</small></div>
   <div class="text-app-large-title tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-app-title-1</code><small>Onest Bold · 28/34 · -1.5%</small></div>
   <div class="text-app-title-1 tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-app-title-2</code><small>Onest Bold · 22/28 · -1%</small></div>
   <div class="text-app-title-2 tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-title-3</code><small>Onest SemiBold · 20/25 · -0.5%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-title-3</code><small>Onest SemiBold · 20/26 · -0.5%</small></div>
   <div class="text-app-title-3 tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-headline</code><small>Onest SemiBold · 17/22 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-headline</code><small>Onest SemiBold · 18/24 · 0%</small></div>
   <div class="text-app-headline tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-body</code><small>Onest Regular · 17/22 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-body</code><small>Onest Regular · 16/22 · 0%</small></div>
   <div class="text-app-body tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-callout</code><small>Onest Regular · 16/21 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-callout</code><small>Onest Regular · 16/22 · 0%</small></div>
   <div class="text-app-callout tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-subheadline</code><small>Onest Regular · 15/20 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-subheadline</code><small>Onest Regular · 14/20 · 0%</small></div>
   <div class="text-app-subheadline tsample">Объяснительная за опоздание</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-footnote</code><small>Onest Regular · 13/18 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-footnote</code><small>Onest Regular · 14/20 · 0%</small></div>
   <div class="text-app-footnote tsample">Объяснительная за опоздание</div></div>
   <div class="trow"><div class="tmeta"><code>.text-app-caption-1</code><small>Onest Medium · 12/16 · 1%</small></div>
   <div class="text-app-caption-1 tsample">Опоздание 40 мин</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-app-caption-2</code><small>Onest Medium · 11/13 · 2%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-app-caption-2</code><small>Onest Medium · 12/16 · 2%</small></div>
   <div class="text-app-caption-2 tsample">Опоздание 40 мин</div></div>
   <div class="trow"><div class="tmeta"><code>.text-mono-title-2</code><small>JetBrains Mono Bold · 28/36 · 0%</small></div>
   <div class="text-mono-title-2 tsample">09:40 · 1 104 · ID 48213</div></div>
@@ -1527,7 +1513,7 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
   <div class="text-mono-caption-1 tsample">09:40 · 1 104 · ID 48213</div></div>
   <div class="trow"><div class="tmeta"><code>.text-mono-caption-1-medium</code><small>JetBrains Mono Medium · 12/16 · 0%</small></div>
   <div class="text-mono-caption-1-medium tsample">09:40 · 1 104 · ID 48213</div></div>
-  <div class="trow"><div class="tmeta"><code>.text-mono-caption-2</code><small>JetBrains Mono Medium · 11/14 · 0%</small></div>
+  <div class="trow"><div class="tmeta"><code>.text-mono-caption-2</code><small>JetBrains Mono Medium · 12/16 · 0%</small></div>
   <div class="text-mono-caption-2 tsample">09:40 · 1 104 · ID 48213</div></div>
   </section>
 
@@ -1546,13 +1532,13 @@ small { display: block; font: var(--text-web-footnote); color: var(--label-terti
 </div>
 
 <script>
-const EXPECTED = {"0":{"--chart-1":"#0a6ee0","--chart-2":"#78cefe","--chart-3":"#0c2d78","--chart-4":"#8794a9","--chart-highlight":"#ff6b1a","--chart-other":"#cdd6e2","--label-brand-brand":"#0a6ee0","--label-brand-disabled":"#78cefe","--label-brand-on-subtle":"#0a3ec2","--label-brand-strong":"#0a55c9","--label-danger":"#a3162a","--label-disabled":"#aebacb","--label-info":"#0a4fa8","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#0a1020","--label-secondary":"#4b576c","--label-signal":"#c2440a","--label-success":"#065f3b","--label-tertiary":"#626f86","--label-warning":"#7a5200","--outline-brand":"#0a6ee0","--outline-control":"#8794a9","--outline-danger":"#e5364b","--outline-default":"#cdd6e2","--outline-disabled":"#cdd6e2","--outline-elevated":"#00000000","--outline-focus":"#0a6ee0","--outline-glass":"#ffffff59","--outline-hover":"#66738a","--outline-subtle":"#dfe5ee","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#0a10200f","--shadow-focus":"#0a6ee059","--shadow-key":"#0a102024","--surface-brand-subtle-default":"#e6f5ff","--surface-brand-subtle-hover":"#b3e3ff","--surface-brand-subtle-pressed":"#78cefe","--surface-brand-brand":"#0a6ee0","--surface-brand-disabled":"#b3e3ff","--surface-brand-hover":"#0a55c9","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#fdecee","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#ffffff","--surface-disabled":"#e3e9f1","--surface-elevated":"#ffffff","--surface-elevated-hover":"#eff3f8","--surface-elevated-pressed":"#e3e9f1","--surface-ghost-hover":"#eef8ff","--surface-ghost-pressed":"#e6f5ff","--surface-glass-brand":"#0d8af729","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff29","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#eef8ff","--surface-inverse":"#0a1020","--surface-neutral-strong-default":"#e3e9f1","--surface-neutral-strong-hover":"#cdd6e2","--surface-neutral-strong-pressed":"#aebacb","--surface-neutral-default":"#eff3f8","--surface-neutral-hover":"#e3e9f1","--surface-neutral-pressed":"#cdd6e2","--surface-page":"#f5f8fc","--surface-scrim":"#0a102073","--surface-segmented-thumb":"#ffffff","--surface-signal":"#ff6b1a","--surface-signal-subtle":"#fff1e8","--surface-skeleton-base":"#e3e9f1","--surface-skeleton-highlight":"#f5f8fc","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#e7f6ee","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#fff6db"},"1":{"--chart-1":"#0a6ee0","--chart-2":"#b3e3ff","--chart-3":"#8794a9","--chart-4":"#4b576c","--chart-highlight":"#3baffc","--chart-other":"#26334f","--label-brand-brand":"#3baffc","--label-brand-disabled":"#0a3ec2","--label-brand-on-subtle":"#b3e3ff","--label-brand-strong":"#78cefe","--label-danger":"#ff5c6f","--label-disabled":"#4b576c","--label-info":"#3baffc","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#eef2f8","--label-secondary":"#aebacb","--label-signal":"#3baffc","--label-success":"#30d07a","--label-tertiary":"#8794a9","--label-warning":"#f5b400","--outline-brand":"#3baffc","--outline-control":"#66738a","--outline-danger":"#ff5c6f","--outline-default":"#4b576c","--outline-disabled":"#26334f","--outline-elevated":"#343f52","--outline-focus":"#3baffc","--outline-glass":"#ffffff3d","--outline-hover":"#8794a9","--outline-subtle":"#26334f","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#00000052","--shadow-focus":"#3baffc73","--shadow-key":"#00000080","--surface-brand-subtle-default":"#0a1b47","--surface-brand-subtle-hover":"#0c2d78","--surface-brand-subtle-pressed":"#0a3ec2","--surface-brand-brand":"#0a6ee0","--surface-brand-disabled":"#0c2d78","--surface-brand-hover":"#0a55c9","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#2e0f16","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#0c1324","--surface-disabled":"#1b2640","--surface-elevated":"#111a2e","--surface-elevated-hover":"#ffffff0f","--surface-elevated-pressed":"#ffffff1f","--surface-ghost-hover":"#0a1b47","--surface-ghost-pressed":"#0c2d78","--surface-glass-brand":"#3baffc38","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff1f","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#0e2445","--surface-inverse":"#343f52","--surface-neutral-strong-default":"#26334f","--surface-neutral-strong-hover":"#343f52","--surface-neutral-strong-pressed":"#4b576c","--surface-neutral-default":"#18233a","--surface-neutral-hover":"#26334f","--surface-neutral-pressed":"#343f52","--surface-page":"#060a14","--surface-scrim":"#00000099","--surface-segmented-thumb":"#343f52","--surface-signal":"#3baffc","--surface-signal-subtle":"#0e2445","--surface-skeleton-base":"#343f52","--surface-skeleton-highlight":"#4b576c","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#0f2a1e","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#2a2208"},"2":{"--chart-1":"#0a6ee0","--chart-2":"#78cefe","--chart-3":"#0c2d78","--chart-4":"#8794a9","--chart-highlight":"#ff6b1a","--chart-other":"#cdd6e2","--label-brand-brand":"#0a4fb8","--label-brand-disabled":"#78cefe","--label-brand-on-subtle":"#0a3ec2","--label-brand-strong":"#0a3ec2","--label-danger":"#b8172c","--label-disabled":"#8794a9","--label-info":"#0a4fa8","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#000000","--label-secondary":"#2a3446","--label-signal":"#c2440a","--label-success":"#087443","--label-tertiary":"#4b576c","--label-warning":"#8a5a00","--outline-brand":"#0a4fb8","--outline-control":"#66738a","--outline-danger":"#b8172c","--outline-default":"#8794a9","--outline-disabled":"#cdd6e2","--outline-elevated":"#00000000","--outline-focus":"#0a4fb8","--outline-glass":"#ffffff59","--outline-hover":"#4b576c","--outline-subtle":"#aebacb","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#0a10200f","--shadow-focus":"#0a6ee059","--shadow-key":"#0a102024","--surface-brand-subtle-default":"#e6f5ff","--surface-brand-subtle-hover":"#b3e3ff","--surface-brand-subtle-pressed":"#78cefe","--surface-brand-brand":"#0a4fb8","--surface-brand-disabled":"#b3e3ff","--surface-brand-hover":"#0a3ec2","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#fdecee","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#ffffff","--surface-disabled":"#e3e9f1","--surface-elevated":"#ffffff","--surface-elevated-hover":"#eff3f8","--surface-elevated-pressed":"#e3e9f1","--surface-ghost-hover":"#eef8ff","--surface-ghost-pressed":"#e6f5ff","--surface-glass-brand":"#0d8af729","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff29","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#eef8ff","--surface-inverse":"#0a1020","--surface-neutral-strong-default":"#e3e9f1","--surface-neutral-strong-hover":"#cdd6e2","--surface-neutral-strong-pressed":"#aebacb","--surface-neutral-default":"#eff3f8","--surface-neutral-hover":"#e3e9f1","--surface-neutral-pressed":"#cdd6e2","--surface-page":"#f5f8fc","--surface-scrim":"#0a102073","--surface-segmented-thumb":"#ffffff","--surface-signal":"#c2440a","--surface-signal-subtle":"#ffe6d4","--surface-skeleton-base":"#e3e9f1","--surface-skeleton-highlight":"#f5f8fc","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#e7f6ee","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#fff6db"},"3":{"--chart-1":"#0a6ee0","--chart-2":"#b3e3ff","--chart-3":"#8794a9","--chart-4":"#4b576c","--chart-highlight":"#3baffc","--chart-other":"#26334f","--label-brand-brand":"#8fd3ff","--label-brand-disabled":"#0a3ec2","--label-brand-on-subtle":"#b3e3ff","--label-brand-strong":"#ffffff","--label-danger":"#ff8a97","--label-disabled":"#66738a","--label-info":"#3baffc","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#ffffff","--label-secondary":"#d3dbe6","--label-signal":"#8fd3ff","--label-success":"#5fe29a","--label-tertiary":"#aebacb","--label-warning":"#ffd54a","--outline-brand":"#8fd3ff","--outline-control":"#8794a9","--outline-danger":"#ff8a97","--outline-default":"#66738a","--outline-disabled":"#26334f","--outline-elevated":"#343f52","--outline-focus":"#8fd3ff","--outline-glass":"#ffffff3d","--outline-hover":"#aebacb","--outline-subtle":"#4b576c","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#00000052","--shadow-focus":"#3baffc73","--shadow-key":"#00000080","--surface-brand-subtle-default":"#0a1b47","--surface-brand-subtle-hover":"#0c2d78","--surface-brand-subtle-pressed":"#0a3ec2","--surface-brand-brand":"#0a6ee0","--surface-brand-disabled":"#0c2d78","--surface-brand-hover":"#0a55c9","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#2e0f16","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#000000","--surface-disabled":"#1b2640","--surface-elevated":"#0a0d14","--surface-elevated-hover":"#ffffff0f","--surface-elevated-pressed":"#ffffff1f","--surface-ghost-hover":"#0a1b47","--surface-ghost-pressed":"#0c2d78","--surface-glass-brand":"#3baffc38","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff1f","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#0e2445","--surface-inverse":"#343f52","--surface-neutral-strong-default":"#26334f","--surface-neutral-strong-hover":"#343f52","--surface-neutral-strong-pressed":"#4b576c","--surface-neutral-default":"#18233a","--surface-neutral-hover":"#26334f","--surface-neutral-pressed":"#343f52","--surface-page":"#000000","--surface-scrim":"#00000099","--surface-segmented-thumb":"#343f52","--surface-signal":"#8fd3ff","--surface-signal-subtle":"#0e2445","--surface-skeleton-base":"#343f52","--surface-skeleton-highlight":"#4b576c","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#0f2a1e","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#2a2208"},"brand":{"--chart-1":"#0d815e","--chart-2":"#45dcae","--chart-3":"#0c3a2c","--chart-4":"#8794a9","--chart-highlight":"#ff6b1a","--chart-other":"#cdd6e2","--label-brand-brand":"#0d815e","--label-brand-disabled":"#45dcae","--label-brand-on-subtle":"#0d5841","--label-brand-strong":"#0c694d","--label-danger":"#a3162a","--label-disabled":"#aebacb","--label-info":"#0a4fa8","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#0a1020","--label-secondary":"#4b576c","--label-signal":"#c2440a","--label-success":"#065f3b","--label-tertiary":"#626f86","--label-warning":"#7a5200","--outline-brand":"#0d815e","--outline-control":"#8794a9","--outline-danger":"#e5364b","--outline-default":"#cdd6e2","--outline-disabled":"#cdd6e2","--outline-elevated":"#00000000","--outline-focus":"#0d815e","--outline-glass":"#ffffff59","--outline-hover":"#66738a","--outline-subtle":"#dfe5ee","--root-brand-100":"#dcf9f0","--root-brand-200":"#97edd3","--root-brand-300":"#45dcae","--root-brand-400":"#27bd90","--root-brand-50":"#e7fbf5","--root-brand-500":"#139b73","--root-brand-600":"#0d815e","--root-brand-700":"#0c694d","--root-brand-800":"#0d5841","--root-brand-900":"#0c3a2c","--root-brand-950":"#08231b","--shadow-ambient":"#0a10200f","--shadow-focus":"#0a6ee059","--shadow-key":"#0a102024","--surface-brand-subtle-default":"#dcf9f0","--surface-brand-subtle-hover":"#97edd3","--surface-brand-subtle-pressed":"#45dcae","--surface-brand-brand":"#0d815e","--surface-brand-disabled":"#97edd3","--surface-brand-hover":"#0c694d","--surface-brand-pressed":"#0d5841","--surface-danger-subtle":"#fdecee","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#ffffff","--surface-disabled":"#e3e9f1","--surface-elevated":"#ffffff","--surface-elevated-hover":"#eff3f8","--surface-elevated-pressed":"#e3e9f1","--surface-ghost-hover":"#e7fbf5","--surface-ghost-pressed":"#dcf9f0","--surface-glass-brand":"#0d8af729","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff29","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#eef8ff","--surface-inverse":"#0a1020","--surface-neutral-strong-default":"#e3e9f1","--surface-neutral-strong-hover":"#cdd6e2","--surface-neutral-strong-pressed":"#aebacb","--surface-neutral-default":"#eff3f8","--surface-neutral-hover":"#e3e9f1","--surface-neutral-pressed":"#cdd6e2","--surface-page":"#f5f8fc","--surface-scrim":"#0a102073","--surface-segmented-thumb":"#ffffff","--surface-signal":"#ff6b1a","--surface-signal-subtle":"#fff1e8","--surface-skeleton-base":"#e3e9f1","--surface-skeleton-highlight":"#f5f8fc","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#e7f6ee","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#fff6db"}};
-const MODES = [[{theme:'light'}, 0], [{theme:'dark'}, 1], [{theme:'light', contrast:'more'}, 2], [{theme:'dark', contrast:'more'}, 3], [{theme:'light', brand:'client-example'}, 'brand']];
+const EXPECTED = {"0":{"--chart-1":"#0a6ee0","--chart-2":"#78cefe","--chart-3":"#0c2d78","--chart-4":"#8794a9","--chart-highlight":"#ff6b1a","--chart-other":"#cdd6e2","--label-brand-brand":"#0a6ee0","--label-brand-disabled":"#78cefe","--label-brand-on-subtle":"#0a3ec2","--label-brand-strong":"#0a55c9","--label-danger":"#a3162a","--label-disabled":"#aebacb","--label-info":"#0a4fa8","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#0a1020","--label-secondary":"#4b576c","--label-signal":"#c2440a","--label-success":"#065f3b","--label-tertiary":"#626f86","--label-warning":"#7a5200","--outline-brand":"#0a6ee0","--outline-control":"#8794a9","--outline-danger":"#e5364b","--outline-default":"#cdd6e2","--outline-disabled":"#cdd6e2","--outline-elevated":"#00000000","--outline-focus":"#0a6ee0","--outline-glass":"#ffffff59","--outline-hover":"#66738a","--outline-subtle":"#dfe5ee","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#0a10200f","--shadow-focus":"#0a6ee059","--shadow-key":"#0a102024","--surface-brand-subtle-default":"#e6f5ff","--surface-brand-subtle-hover":"#b3e3ff","--surface-brand-subtle-pressed":"#78cefe","--surface-brand-brand":"#0a6ee0","--surface-brand-disabled":"#b3e3ff","--surface-brand-hover":"#0a55c9","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#fdecee","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#ffffff","--surface-disabled":"#e3e9f1","--surface-elevated":"#ffffff","--surface-elevated-hover":"#eff3f8","--surface-elevated-pressed":"#e3e9f1","--surface-ghost-hover":"#eef8ff","--surface-ghost-pressed":"#e6f5ff","--surface-glass-brand":"#0d8af729","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff29","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#eef8ff","--surface-inverse":"#0a1020","--surface-neutral-strong-default":"#e3e9f1","--surface-neutral-strong-hover":"#cdd6e2","--surface-neutral-strong-pressed":"#aebacb","--surface-neutral-default":"#eff3f8","--surface-neutral-hover":"#e3e9f1","--surface-neutral-pressed":"#cdd6e2","--surface-page":"#f5f8fc","--surface-scrim":"#0a102073","--surface-segmented-thumb":"#ffffff","--surface-signal":"#ff6b1a","--surface-signal-subtle":"#fff1e8","--surface-skeleton-base":"#e3e9f1","--surface-skeleton-highlight":"#f5f8fc","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#e7f6ee","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#fff6db"},"1":{"--chart-1":"#0a6ee0","--chart-2":"#b3e3ff","--chart-3":"#8794a9","--chart-4":"#4b576c","--chart-highlight":"#3baffc","--chart-other":"#26334f","--label-brand-brand":"#3baffc","--label-brand-disabled":"#0a3ec2","--label-brand-on-subtle":"#b3e3ff","--label-brand-strong":"#78cefe","--label-danger":"#ff5c6f","--label-disabled":"#4b576c","--label-info":"#3baffc","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#eef2f8","--label-secondary":"#aebacb","--label-signal":"#3baffc","--label-success":"#30d07a","--label-tertiary":"#8794a9","--label-warning":"#f5b400","--outline-brand":"#3baffc","--outline-control":"#66738a","--outline-danger":"#ff5c6f","--outline-default":"#4b576c","--outline-disabled":"#26334f","--outline-elevated":"#343f52","--outline-focus":"#3baffc","--outline-glass":"#ffffff3d","--outline-hover":"#8794a9","--outline-subtle":"#26334f","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#00000052","--shadow-focus":"#3baffc73","--shadow-key":"#00000080","--surface-brand-subtle-default":"#0a1b47","--surface-brand-subtle-hover":"#0c2d78","--surface-brand-subtle-pressed":"#0a3ec2","--surface-brand-brand":"#0a6ee0","--surface-brand-disabled":"#0c2d78","--surface-brand-hover":"#0a55c9","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#2e0f16","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#0c1324","--surface-disabled":"#1b2640","--surface-elevated":"#111a2e","--surface-elevated-hover":"#ffffff0f","--surface-elevated-pressed":"#ffffff1f","--surface-ghost-hover":"#0a1b47","--surface-ghost-pressed":"#0c2d78","--surface-glass-brand":"#3baffc38","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff1f","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#0e2445","--surface-inverse":"#343f52","--surface-neutral-strong-default":"#26334f","--surface-neutral-strong-hover":"#343f52","--surface-neutral-strong-pressed":"#4b576c","--surface-neutral-default":"#18233a","--surface-neutral-hover":"#26334f","--surface-neutral-pressed":"#343f52","--surface-page":"#060a14","--surface-scrim":"#00000099","--surface-segmented-thumb":"#343f52","--surface-signal":"#3baffc","--surface-signal-subtle":"#0e2445","--surface-skeleton-base":"#343f52","--surface-skeleton-highlight":"#4b576c","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#0f2a1e","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#2a2208"},"2":{"--chart-1":"#0a6ee0","--chart-2":"#78cefe","--chart-3":"#0c2d78","--chart-4":"#8794a9","--chart-highlight":"#ff6b1a","--chart-other":"#cdd6e2","--label-brand-brand":"#0a4fb8","--label-brand-disabled":"#78cefe","--label-brand-on-subtle":"#0a3ec2","--label-brand-strong":"#0a3ec2","--label-danger":"#b8172c","--label-disabled":"#8794a9","--label-info":"#0a4fa8","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#000000","--label-secondary":"#2a3446","--label-signal":"#c2440a","--label-success":"#087443","--label-tertiary":"#4b576c","--label-warning":"#8a5a00","--outline-brand":"#0a4fb8","--outline-control":"#66738a","--outline-danger":"#b8172c","--outline-default":"#8794a9","--outline-disabled":"#cdd6e2","--outline-elevated":"#00000000","--outline-focus":"#0a4fb8","--outline-glass":"#ffffff59","--outline-hover":"#4b576c","--outline-subtle":"#aebacb","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#0a10200f","--shadow-focus":"#0a6ee059","--shadow-key":"#0a102024","--surface-brand-subtle-default":"#e6f5ff","--surface-brand-subtle-hover":"#b3e3ff","--surface-brand-subtle-pressed":"#78cefe","--surface-brand-brand":"#0a4fb8","--surface-brand-disabled":"#b3e3ff","--surface-brand-hover":"#0a3ec2","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#fdecee","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#ffffff","--surface-disabled":"#e3e9f1","--surface-elevated":"#ffffff","--surface-elevated-hover":"#eff3f8","--surface-elevated-pressed":"#e3e9f1","--surface-ghost-hover":"#eef8ff","--surface-ghost-pressed":"#e6f5ff","--surface-glass-brand":"#0d8af729","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff29","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#eef8ff","--surface-inverse":"#0a1020","--surface-neutral-strong-default":"#e3e9f1","--surface-neutral-strong-hover":"#cdd6e2","--surface-neutral-strong-pressed":"#aebacb","--surface-neutral-default":"#eff3f8","--surface-neutral-hover":"#e3e9f1","--surface-neutral-pressed":"#cdd6e2","--surface-page":"#f5f8fc","--surface-scrim":"#0a102073","--surface-segmented-thumb":"#ffffff","--surface-signal":"#c2440a","--surface-signal-subtle":"#ffe6d4","--surface-skeleton-base":"#e3e9f1","--surface-skeleton-highlight":"#f5f8fc","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#e7f6ee","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#fff6db"},"3":{"--chart-1":"#0a6ee0","--chart-2":"#b3e3ff","--chart-3":"#8794a9","--chart-4":"#4b576c","--chart-highlight":"#3baffc","--chart-other":"#26334f","--label-brand-brand":"#8fd3ff","--label-brand-disabled":"#0a3ec2","--label-brand-on-subtle":"#b3e3ff","--label-brand-strong":"#ffffff","--label-danger":"#ff8a97","--label-disabled":"#66738a","--label-info":"#3baffc","--label-inverse":"#ffffff","--label-on-signal":"#0a1020","--label-primary":"#ffffff","--label-secondary":"#d3dbe6","--label-signal":"#8fd3ff","--label-success":"#5fe29a","--label-tertiary":"#aebacb","--label-warning":"#ffd54a","--outline-brand":"#8fd3ff","--outline-control":"#8794a9","--outline-danger":"#ff8a97","--outline-default":"#66738a","--outline-disabled":"#26334f","--outline-elevated":"#343f52","--outline-focus":"#8fd3ff","--outline-glass":"#ffffff3d","--outline-hover":"#aebacb","--outline-subtle":"#4b576c","--root-brand-100":"#e6f5ff","--root-brand-200":"#b3e3ff","--root-brand-300":"#78cefe","--root-brand-400":"#3baffc","--root-brand-50":"#eef8ff","--root-brand-500":"#0d8af7","--root-brand-600":"#0a6ee0","--root-brand-700":"#0a55c9","--root-brand-800":"#0a3ec2","--root-brand-900":"#0c2d78","--root-brand-950":"#0a1b47","--shadow-ambient":"#00000052","--shadow-focus":"#3baffc73","--shadow-key":"#00000080","--surface-brand-subtle-default":"#0a1b47","--surface-brand-subtle-hover":"#0c2d78","--surface-brand-subtle-pressed":"#0a3ec2","--surface-brand-brand":"#0a6ee0","--surface-brand-disabled":"#0c2d78","--surface-brand-hover":"#0a55c9","--surface-brand-pressed":"#0a3ec2","--surface-danger-subtle":"#2e0f16","--surface-danger-default":"#dc3045","--surface-danger-hover":"#b8172c","--surface-danger-pressed":"#a3162a","--surface-default":"#000000","--surface-disabled":"#1b2640","--surface-elevated":"#0a0d14","--surface-elevated-hover":"#ffffff0f","--surface-elevated-pressed":"#ffffff1f","--surface-ghost-hover":"#0a1b47","--surface-ghost-pressed":"#0c2d78","--surface-glass-brand":"#3baffc38","--surface-glass-dark":"#0a102073","--surface-glass-neutral":"#ffffff1f","--surface-info":"#0a6ee0","--surface-info-strong":"#0a55c9","--surface-info-subtle":"#0e2445","--surface-inverse":"#343f52","--surface-neutral-strong-default":"#26334f","--surface-neutral-strong-hover":"#343f52","--surface-neutral-strong-pressed":"#4b576c","--surface-neutral-default":"#18233a","--surface-neutral-hover":"#26334f","--surface-neutral-pressed":"#343f52","--surface-page":"#000000","--surface-scrim":"#00000099","--surface-segmented-thumb":"#343f52","--surface-signal":"#8fd3ff","--surface-signal-subtle":"#0e2445","--surface-skeleton-base":"#343f52","--surface-skeleton-highlight":"#4b576c","--surface-success":"#0e9f5b","--surface-success-strong":"#087443","--surface-success-subtle":"#0f2a1e","--surface-warning":"#f5b400","--surface-warning-strong":"#8a5a00","--surface-warning-subtle":"#2a2208"}};
+const MODES = [[{theme:'light'}, 0], [{theme:'dark'}, 1], [{theme:'light', contrast:'more'}, 2], [{theme:'dark', contrast:'more'}, 3]];
 const de = document.documentElement;
-function apply(a) { for (const k of ['theme','contrast','brand']) { if (a[k]) de.setAttribute('data-' + k, a[k]); else de.removeAttribute('data-' + k); } }
+function apply(a) { for (const k of ['theme','contrast']) { if (a[k]) de.setAttribute('data-' + k, a[k]); else de.removeAttribute('data-' + k); } }
 function norm(v) { v = v.trim().toLowerCase(); return v; }
 function run() {
-  const saved = { theme: de.getAttribute('data-theme'), contrast: de.getAttribute('data-contrast'), brand: de.getAttribute('data-brand') };
+  const saved = { theme: de.getAttribute('data-theme'), contrast: de.getAttribute('data-contrast') };
   const fails = []; let checked = 0;
   for (const [attrs, key] of MODES) {
     apply(attrs); const cs = getComputedStyle(de);

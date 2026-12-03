@@ -30,7 +30,7 @@
 
 ## post `868:628`
 784, отступы 16, gap 14, `radius/xl`, `surface/default`. Сверху вниз:
-1. **Шапка**: user m + справа булавка `pinned` 20 (`label/brand/brand`, если закреплён) и меню — icon-button ghost s `dots` (`label/secondary`).
+1. **Шапка**: user m + справа метка «Ваш пост» (badge subtle brand s; свойство `Own post`) — её видит только автор, во всех вкладках ленты, она объясняет, почему в меню есть «Изменить» и «Удалить»; булавка `pinned` 20 (`label/brand/brand`, если закреплён) и меню — icon-button ghost s `dots` (`label/secondary`).
 2. **Текст**, gap 6: заголовок `web/headline` до 2 строк; текст `web/body` `label/secondary` до 3 строк (у текстового поста — до 6); «Показать ещё» `web/body-medium` `label/brand/brand`.
 3. **Вложение** или опрос.
 4. **Ряд действий** по краям:

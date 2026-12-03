@@ -2,3 +2,6 @@
 *.zip
 *.plugin
 node_modules/
+*.built.html
+*.artifact.html
+_t-*.html

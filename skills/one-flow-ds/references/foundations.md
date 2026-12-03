@@ -1,13 +1,28 @@
 # Основы DS v2
 
-Значения сняты с файла 2026-11-17. Если сомневаешься — прочитай переменные живьём (`get_variable_defs` или `search_design_system` по имени).
+Точные значения — в `references/tokens.json` (сняты с Figma и сверены контрольной суммой; дата — в поле `meta.exported`) и в `assets/tokens.css`. Этого достаточно: читать Figma, чтобы узнать значение, не нужно. Ниже — обзор.
+
+## Стили Figma → где они в плагине
+
+Всё, что в Figma лежит в панели Styles и в переменных, хранится в плагине целиком:
+
+| В Figma | Сколько | Данные | Для кода |
+|---|---|---|---|
+| Text styles: `web/*`, `web-m/*`, `app/*`, `mono/*` | 50 | `tokens.json` → `text` | `assets/typography.css`: класс `.text-web-body` или `font: var(--text-web-body); letter-spacing: var(--tracking-web-body)` |
+| Effect styles: `shadow/xs…xl`, `focus/ring`, `effect/glass` | 7 | `tokens.json` → `effects` | `assets/tokens.css`: `var(--shadow-xs…xl)`, `var(--focus-ring)`, `var(--effect-glass)` |
+| Animation styles: `Motion/Enter/*`, `Motion/Exit/*`, `Motion/Brand/*` | 10 | `tokens.json` → `animations` | `assets/motion.css`: `data-motion="rise"` или `animation: var(--motion-enter-rise)` |
+| Layout guide styles: `grid/content`, `grid/page`, `grid/8 px` | 3 | `tokens.json` → `grids` | `var(--grid-columns)`, `var(--grid-gutter)`, `var(--grid-margin)`, `var(--content-max-width)`; каркас `.of-shell` |
+| Переменные: `colors`, `palette`, `brand`, `space`, `radius`, `size`, `typography`, `motion`, `layout`, `layer` | все | `tokens.json` (по коллекциям) | `assets/tokens.css`: имя в Figma, «/» → «-» |
+| Правила использования — доски «rules (DS2)» | 36 досок | `references/rules.json` | читать `references/rules/<страница>.md` |
+
+Сверка с Figma — контрольными суммами (`references/figma-fingerprint.json`); обновляет владелец DS навыком `ds-sync`.
 
 ## Коллекции переменных
 
 | Коллекция | Режимы | Что внутри |
 |---|---|---|
 | `colors` | Light · Dark · Light · contrast · Dark · contrast | роли цвета — **только их** ставить в макетах |
-| `brand` | One Flow · Client example (+ клиенты) | шкала бренда `brand/50…950`; в макетах напрямую не используется, на неё ссылаются роли |
+| `brand` | One Flow · Client example | шкала бренда `brand/50…950`; в макетах напрямую не используется, на неё ссылаются роли. В продукте действует только режим One Flow: цвета под клиента не меняются |
 | `palette` | Value | сырые шкалы (blue, orange, neutral, success, warning, danger, info, signal…) — в макетах не использовать |
 | `space` | — | `space/2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64` |
 | `radius` | — | `radius/xs 4, s 8, m 12, l 16, xl 24, full 999` |
@@ -33,9 +48,10 @@
 
 ## Текстовые стили
 
-- **web/** (веб ≥1024): `display 72/76 ExtraBold`, `large-title 48/56`, `title-1 36/44`, `title-2 28/36`, `title-3 22/28 SemiBold`, `headline 18/26 SemiBold`, `body 16/24` (+ `-medium`, `-semibold`), `callout 15/22`, `subheadline 14/20` (+ `-medium`, `-semibold`), `footnote 13/18`, `caption-1 12/16 Medium` (+ `-semibold`), `caption-2 11/14`, `overline 12/16 JetBrains Mono Medium`.
+- **web/** (веб ≥1024): `display 72/76 ExtraBold`, `large-title 48/56`, `title-1 36/44`, `title-2 28/36`, `title-3 22/28 SemiBold`, `headline 18/26 SemiBold`, `body 16/24` (+ `-medium`, `-semibold`), `callout 16/24`, `subheadline 14/20` (+ `-medium`, `-semibold`), `footnote 14/20`, `caption-1 12/16 Medium` (+ `-semibold`), `caption-2 12/16`, `overline 12/16 JetBrains Mono Medium`.
 - **web-m/** (мобильный веб): те же имена, меньше размеры (title-1 28/34, body 16/24…).
-- **app/** (приложения iOS/Android): `large-title 34/41` … `body 17/22` … `caption-2 11/13`.
+- **app/** (приложения iOS/Android): `large-title 34/40` … `body 16/22` … `caption-2 12/16`.
+- Размеры шрифта только чётные, не меньше 12 px (решение 2026-11-23).
 - **mono/** (JetBrains Mono): `caption-1/2`, `subheadline`, `body` (+ `-medium`), `title-2`, `title-3` — цифры, время, ID, суммы, ключевые показатели.
 
 ## Эффекты и сетки
@@ -45,7 +61,19 @@
 
 ## Стили анимации (Figma Motion)
 
-`Motion/Enter/Fade in · quick 200`, `Pop in · quick 200` (меню, поповеры), `Rise · base 320` (тосты, окна, новые посты), `Slide from right · base 320` (шторки), `Content in · slow 560` (контент вместо скелетона, смена страницы); `Motion/Exit/…` — те же движения обратно с кривой exit; `Motion/Brand/Name reveal · 750` — только заставки и видео.
+Точный состав каждого стиля — `tokens.json` → `animations`; для кода — `assets/motion.css` (собирает `scripts/build-tokens.mjs`).
+
+| Стиль | Что внутри | Длительность · кривая | В коде | Где |
+|---|---|---|---|---|
+| `Motion/Enter/Fade in` | прозрачность 0 → 100 % | quick 200 · flow | `data-motion="fade-in"` | подсказка, текст в кнопке после загрузки |
+| `Motion/Enter/Pop in` | прозрачность + масштаб 96 → 100 % | quick 200 · flow | `pop-in` | меню, поповер, список выбора, календарь |
+| `Motion/Enter/Rise` | прозрачность + подъём 24 px | base 320 · flow | `rise` | тост, окно, новый пост, карточки ленты |
+| `Motion/Enter/Slide from right` | сдвиг 400 px справа | base 320 · flow | `slide-from-right` | шторка, панель фильтров |
+| `Motion/Enter/Content in` | прозрачность + подъём 16 px | slow 560 · flow | `content-in` | контент вместо скелетона, смена страницы |
+| `Motion/Exit/Fade out`, `Pop out`, `Sink`, `Slide to right` | те же движения обратно | тот же токен · exit | `fade-out`, `pop-out`, `sink`, `slide-to-right` | закрытие меню, окна, тоста, шторки |
+| `Motion/Brand/Name reveal` | буквы выходят из размытия 12 px, подъём 24 px | 750 · flow | `var(--motion-brand-name-reveal)` | только заставка и видео, не экраны продукта |
+
+Переменной: `animation: var(--motion-enter-rise)`, `var(--motion-exit-sink)`. В ките окна, шторки, меню и тосты уже двигаются этими стилями (`assets/kit.js`).
 Что чем двигается: наведение 100 + standard; переключатели, вкладки, реакции 200 + standard; меню, подсказки 200 + flow; окна, шторки, тосты 320 + flow; контент вместо скелетона 560 + flow; любой уход — тот же токен + exit. Скелетон переливается 1200 ms по кругу; обратный отсчёт undo-toast — 5000 ms линейно.
 
 ## Каркас страницы (веб)

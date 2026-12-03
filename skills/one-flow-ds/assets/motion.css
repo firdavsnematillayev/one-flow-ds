@@ -1,0 +1,44 @@
+/* One Flow DS v2 — стили анимации (Figma Motion, группа Motion/…). СГЕНЕРИРОВАНО из references/tokens.json, руками не править.
+   Подключать после tokens.css. На стиль: переменная --motion-<группа>-<имя> (готовое значение animation), кадры of-motion-<имя>
+   и атрибут data-motion="<имя>". Появление: кадр «откуда» → своё место. Уход: своё место → кадр «куда»; после ухода элемент прячут (hidden).
+   Длительность и кривая — из токенов motion, вручную не подбираются. assets/kit.js ставит data-motion сам: меню и поповеры — pop-in / pop-out,
+   окно и диалог — rise / sink, шторка — slide-from-right / slide-to-right. */
+
+:root {
+  --motion-enter-fade-in: of-motion-fade-in var(--duration-quick) var(--easing-flow) backwards; /* Motion/Enter/Fade in · quick 200 — подсказка, текст в кнопке после загрузки */
+  --motion-enter-pop-in: of-motion-pop-in var(--duration-quick) var(--easing-flow) backwards; /* Motion/Enter/Pop in · quick 200 — меню, поповер, список выбора, календарь */
+  --motion-enter-rise: of-motion-rise var(--duration-base) var(--easing-flow) backwards; /* Motion/Enter/Rise · base 320 — тост, окно, новый пост, карточки ленты (шаг 60 ms) */
+  --motion-enter-slide-from-right: of-motion-slide-from-right var(--duration-base) var(--easing-flow) backwards; /* Motion/Enter/Slide from right · base 320 — шторка, панель фильтров */
+  --motion-enter-content-in: of-motion-content-in var(--duration-slow) var(--easing-flow) backwards; /* Motion/Enter/Content in · slow 560 — контент вместо скелетона, смена страницы */
+  --motion-exit-fade-out: of-motion-fade-out var(--duration-quick) var(--easing-exit) forwards; /* Motion/Exit/Fade out · quick 200 — уход подсказки */
+  --motion-exit-pop-out: of-motion-pop-out var(--duration-quick) var(--easing-exit) forwards; /* Motion/Exit/Pop out · quick 200 — закрытие меню, поповера, списка выбора */
+  --motion-exit-sink: of-motion-sink var(--duration-base) var(--easing-exit) forwards; /* Motion/Exit/Sink · base 320 — закрытие окна, тоста */
+  --motion-exit-slide-to-right: of-motion-slide-to-right var(--duration-base) var(--easing-exit) forwards; /* Motion/Exit/Slide to right · base 320 — закрытие шторки, панели фильтров */
+  --motion-brand-name-reveal: of-motion-name-reveal 750ms var(--easing-flow) backwards; /* Motion/Brand/Name reveal · 750 — только моменты бренда: заставка, видео — одна буква; буквы идут слева направо, всего 750 ms, перекрытие 50 % */
+}
+
+@keyframes of-motion-fade-in { from { opacity: 0; } }
+@keyframes of-motion-pop-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes of-motion-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes of-motion-slide-from-right { from { transform: translateX(400px); } }
+@keyframes of-motion-content-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes of-motion-fade-out { to { opacity: 0; } }
+@keyframes of-motion-pop-out { to { opacity: 0; transform: scale(0.96); } }
+@keyframes of-motion-sink { to { opacity: 0; transform: translateY(24px); } }
+@keyframes of-motion-slide-to-right { to { transform: translateX(400px); } }
+@keyframes of-motion-name-reveal { from { opacity: 0; filter: blur(12px); transform: translateY(24px); } }
+
+[data-motion="fade-in"] { animation: var(--motion-enter-fade-in); }
+[data-motion="pop-in"] { animation: var(--motion-enter-pop-in); }
+[data-motion="rise"] { animation: var(--motion-enter-rise); }
+[data-motion="slide-from-right"] { animation: var(--motion-enter-slide-from-right); }
+[data-motion="content-in"] { animation: var(--motion-enter-content-in); }
+[data-motion="fade-out"] { animation: var(--motion-exit-fade-out); }
+[data-motion="pop-out"] { animation: var(--motion-exit-pop-out); }
+[data-motion="sink"] { animation: var(--motion-exit-sink); }
+[data-motion="slide-to-right"] { animation: var(--motion-exit-slide-to-right); }
+
+/* «Уменьшить движение»: без перемещений — сразу финальный кадр */
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] { animation: none; }
+}

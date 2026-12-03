@@ -31,7 +31,9 @@
 <button class="of-icon-button" data-style="ghost" aria-label="Скачать отчёт" aria-describedby="tip-1">…</button>
 <div class="of-tooltip" role="tooltip" id="tip-1" data-placement="top" data-tone="dark">Скачать отчёт</div>
 ```
-popover и popconfirm — полная разметка в `components.css`. Положение рядом с элементом задаёт приложение.
+popover и popconfirm — полная разметка в `components.css`.
+
+В экране из кита подсказку руками не размечают: у кнопки-иконки подсказкой служит её `aria-label`, на тексте, который может обрезаться, пишут `title="…"` — `kit.js` покажет их компонентом `.of-tooltip` (наведение и фокус с клавиатуры, сверху, не помещается — снизу; на тёмной подложке; отступ 8). У текста, который виден целиком, подсказка не появляется. popover и popconfirm ставит у кнопки атрибут `data-anchor` (кнопка с `aria-controls`).
 
 ## Расхождения в Figma
 1. У tooltip, popover, popconfirm, toast есть обводка `outline/elevated` с прозрачностью 0 % — её не видно ни в одной теме. Нужна ли граница (например, в тёмной теме)? В коде её нет.

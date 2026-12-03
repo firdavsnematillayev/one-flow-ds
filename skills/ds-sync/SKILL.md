@@ -7,7 +7,7 @@ description: >
   against the plugin's kit by fingerprint, carries every change into the plugin, verifies it and releases a new version.
   Needs Claude Code with the plugin source folder and edit access to the Figma files.
 metadata:
-  version: "0.3.2"
+  version: "0.4.0"
 ---
 
 # Обновить плагин по Figma
@@ -20,25 +20,27 @@ metadata:
 
 Все вызовы — только чтение.
 
-1. **Токены и стили**: `scripts/export-tokens.figma.js`. Хэш должен совпасть с `tokensHash` в `references/figma-fingerprint.json`.
+1. **Токены и стили** (переменные, текстовые стили, эффекты, сетки, стили анимации Motion): `scripts/export-tokens.figma.js` (навыки `figma-use` и `figma-use-motion`). Скрипт возвращает `{ marker: 'TOKENS-EXPORT', hash, len, json }`. Хэш должен совпасть с `tokensHash` в `references/figma-fingerprint.json` и с `node scripts/build-tokens.mjs --hash`.
    - Перед запуском поставь в скрипте `exported` = дата из `references/tokens.json`, иначе хэш разойдётся из-за даты.
+   - Скрипт останавливается, если стили анимации в сеансе Figma недоступны: неполную выгрузку в `tokens.json` не записывать.
 2. **Иконки**: `scripts/export-icons.figma.js`, в `WANT` — все ключи из `assets/icons.json`. Сравни хэш каждой SVG с `icons` в отпечатке и верни только отличающиеся.
-3. **Компоненты и доски правил**: `scripts/fingerprint.figma.js` (около 40 с), затем:
+3. **Текст досок правил**: `scripts/export-rules.figma.js` с `MODE = 'hash'` — суммы всех 36 досок; сравнить с `node scripts/build-rules.mjs --hashes`. Отличается или новая — доска изменилась.
+4. **Компоненты и доски правил**: `scripts/fingerprint.figma.js` (около 40 с), затем:
    ```bash
    node scripts/sync-check.cjs <журнал .jsonl> <marker>
    ```
    Скрипт покажет, какие компоненты и доски правил изменились, какие появились и какие удалены.
-4. Ничего не изменилось — так и сказать владельцу. Версию не поднимать.
+5. Ничего не изменилось — так и сказать владельцу. Версию не поднимать.
 
 ## 2. Перенести изменения
 
-- **Токены**: записать `json` в `references/tokens.json`, затем `node scripts/build-tokens.mjs` и `node scripts/build-preview.mjs`.
+- **Токены и стили**: забрать ответ из журнала — `node scripts/grab-figma-result.cjs <журнал .jsonl> TOKENS-EXPORT references/tokens.json` (сверяет хэш), затем `node scripts/build-tokens.mjs` (собирает `tokens.css`, `typography.css`, `motion.css`) и `node scripts/build-preview.mjs`. Новый стиль анимации — добавить его применение в `assets/kit.js` или компонент, если он для слоя кита.
 - **Иконки**: выгрузку (`grab-figma-result.cjs`) дописать в `assets/icons.json`, затем `node scripts/build-icons.mjs` и `node scripts/build-icons.mjs --hash`.
 - **Компонент изменился или появился**:
   1. `scripts/export-components.figma.js` с его id → обновить `references/components/<страница>.md` (анатомия, токены по состояниям, расхождения).
   2. Обновить блок в `assets/components.css`.
   3. Обновить образцы и проверки в `scripts/build-components-preview.mjs`.
-- **Доска правил изменилась**: прочитать её текст (`figma-howto.md`, «Прочитать доску правил текстом») и обновить раздел «Правила» в `<страница>.md`.
+- **Доска правил изменилась или появилась**: `scripts/export-rules.figma.js` с `MODE = 'data'` и нужной частью `PART` (новую доску дописать в список `BOARDS`) → `node scripts/grab-figma-result.cjs <журнал> RULES-PART-<n> <файл.json>` → `node scripts/build-rules.mjs --merge <файл.json>` — обновит `references/rules.json` и `references/rules/*.md`. Текст досок руками не править. Если новое правило расходится с компонентом или решением владельца — пометка в `NOTES` скрипта `build-rules.mjs` и строка в `decisions.md`; затем обновить раздел «Правила» в `components/<страница>.md` и `references/rules-index.md`.
 - **Компонент удалён**: убрать его из `.md`, CSS и образцов; записать в `references/decisions.md`.
 - Каждую правку записать в `references/decisions.md`: дата, что было, что стало, где.
 
@@ -51,7 +53,12 @@ metadata:
    - Окно не уже 1280 px.
    - Вверху должно быть «Совпадает с Figma: N образцов × 2 темы».
 2. Изменённые компоненты проверить глазами в светлой и тёмной теме.
-3. `claude plugin validate .` — без ошибок.
+3. Эталонные страницы пересобираются вместе с доской (`assets/templates/`). Каждая должна проходить проверку без ошибок и замечаний:
+   ```bash
+   for t in shell list modal-form home; do node scripts/screen.mjs check assets/templates/$t.html; done
+   ```
+   Собрать одну из них (`node scripts/screen.mjs build assets/templates/modal-form.html -o <временный файл>`) и проверить в браузере: меню строки встаёт у кнопки, список выбора пишет значение в поле, окно и тост открываются и уходят. Временный файл в папку плагина не класть.
+4. `claude plugin validate .` — без ошибок.
 
 ## 4. Выпустить
 

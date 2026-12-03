@@ -54,6 +54,8 @@
   <div class="of-calendar__grid" role="grid"><span class="of-calendar__wd">Пн</span>…<span class="of-calendar__wd" data-weekend>Вс</span>
     <button class="of-calendar__day" data-state="outside">26</button>…<button class="of-calendar__day" data-state="today">17</button>…</div></div></div>
 ```
+В экране из кита календарь одной даты руками не размечают: полю ставят `data-picker="date"` (`<label class="of-input" data-picker="date">` с иконкой `calendar` 24) — `kit.js` сам строит эту разметку, открывает её под полем, пишет выбранный день как ДД.ММ.ГГГГ и принимает ввод с клавиатуры; границы — `data-min`, `data-max`. У такого календаря название месяца — текст без шеврона (выбора месяца из него нет). Период, месяц и время — разметкой выше, поведение пишет приложение.
+
 `range-row-start` / `range-row-end` в коде отдельным состоянием не нужны: `range-middle` в понедельник и воскресенье скругляется сам.
 
 ## Расхождения в Figma

@@ -1,6 +1,6 @@
 {
  "note": "Отпечаток DS v2, с которым собран плагин. tokensHash — FNV-1a от tokens.json (scripts/export-tokens.figma.js должен дать тот же); icons — хэш SVG каждой иконки кита; sets — [страница, имя, хэш] каждого компонента (scripts/fingerprint.figma.js). Обновляет scripts/sync-check.cjs --save.",
- "tokensHash": "93b77452",
+ "tokensHash": "76722de0",
  "iconsFile": "Icons OneFlow 2hQBxCgrpDogWTTJJ4oP5C",
  "icons": {
   "activity-01/line-24": "bdf0d8b6",
@@ -38,7 +38,7 @@
   "bulb/solid-20": "1e3c8b02",
   "bulb/solid-24": "8276ba9e",
   "calculator/line-20": "c06b87bc",
-  "calendar-01/line-20": "27ea30c",
+  "calendar-01/line-20": "027ea30c",
   "calendar-01/line-24": "e44b33e1",
   "calendar-check/line-20": "4e2cca01",
   "calendar/line-24": "6d4908a3",
@@ -62,7 +62,7 @@
   "clipboard-list-hg/line-24": "d7339d1d",
   "clipboard-list-hg/solid-24": "ac7b45c4",
   "clock-01/line-20": "dfc86548",
-  "clock-01/line-24": "ba7874e",
+  "clock-01/line-24": "0ba7874e",
   "clock-01/solid-24": "c33097fa",
   "clock/line-16": "a8ad46b4",
   "clock/line-20": "a94b3746",
@@ -88,7 +88,7 @@
   "exclamation-mark/line-16": "16d41fed",
   "external-link/line-16": "71d907cb",
   "eye/line-16": "65993478",
-  "eye/line-24": "8356e45",
+  "eye/line-24": "08356e45",
   "file-01/line-20": "f6e73f8b",
   "file-text/line-20": "facb90e5",
   "file-text/line-24": "8c13800e",
@@ -111,10 +111,10 @@
   "hierarchy-square-02/solid-24": "13e1345f",
   "home-01/line-24": "c548fafb",
   "home-01/solid-24": "507a8617",
-  "home/line-16": "6b985fb",
+  "home/line-16": "06b985fb",
   "id-card/line-24": "61a98dd2",
   "id-card/solid-24": "7625a296",
-  "image-01/line-24": "d9c6bf6",
+  "image-01/line-24": "0d9c6bf6",
   "info-circle/line-24": "64ae1d5a",
   "info-circle/solid-16": "5058b652",
   "info-circle/solid-20": "1efa9283",
@@ -131,11 +131,12 @@
   "location-01/line-20": "ba492c9c",
   "location-01/line-24": "6c9b1b05",
   "login/line-20": "a3901514",
-  "logout/line-24": "883b383",
+  "logout/line-24": "0883b383",
   "mail-01/line-20": "c31b09db",
   "mail-01/line-24": "f9877579",
-  "meeting-room/line-24": "cd9fef6",
-  "meeting-room/solid-24": "da55098",
+  "meeting-room/line-16": "6d5e4107",
+  "meeting-room/line-24": "0cd9fef6",
+  "meeting-room/solid-24": "0da55098",
   "minus/line-16": "983d4a50",
   "minus/line-20": "7a52b39d",
   "mood-angry/line-24": "be2ec892",
@@ -147,7 +148,7 @@
   "note-01/line-24": "8256e91c",
   "note-01/solid-24": "5d9c579e",
   "paperclip/line-24": "7d29acc7",
-  "pencil/line-20": "f387dc",
+  "pencil/line-20": "00f387dc",
   "phone-call/line-24": "b7c2f9d2",
   "photo/line-24": "70a2902a",
   "pie-chart/line-20": "6cd65743",
@@ -167,12 +168,12 @@
   "settings-02/solid-24": "8d1b7b93",
   "settings/line-24": "2a050a42",
   "shield-01/line-20": "b1418ba9",
-  "shield-01/line-24": "24da981",
+  "shield-01/line-24": "024da981",
   "shopping-cart-01/line-20": "1c35975b",
-  "source-code/line-20": "b234468",
+  "source-code/line-20": "0b234468",
   "stack-2/line-20": "f0315ef8",
   "star/line-16": "fd349494",
-  "sun/line-24": "5db2b08",
+  "sun/line-24": "05db2b08",
   "table/line-24": "6b82a919",
   "target-02/line-24": "1f2b604d",
   "task-done-01/line-24": "21db7ba1",
@@ -187,10 +188,11 @@
   "user-group/line-24": "4b91e5d2",
   "user-list/line-24": "be02a4df",
   "user/line-20": "f02d267d",
-  "user/solid-16": "821c1ab",
+  "user/solid-16": "0821c1ab",
   "user/solid-20": "54837cf8",
-  "user/solid-24": "cfee7b5",
+  "user/solid-24": "0cfee7b5",
   "users/line-20": "7095c57e",
+  "video-01/line-16": "9728369d",
   "video-01/line-20": "ce40d2bd",
   "video-01/line-24": "7a3d39d1",
   "volume-off/line-16": "197117d1",
@@ -343,7 +345,7 @@
   "765:2417": [
    "inputs",
    "phone-input",
-   "693630d"
+   "21e7a2ad"
   ],
   "1282:5171": [
    "inputs",
@@ -353,7 +355,7 @@
   "765:2598": [
    "inputs",
    "phone-input-outline",
-   "5acd3a8e"
+   "bb21c64c"
   ],
   "1282:5327": [
    "inputs",
@@ -408,12 +410,12 @@
   "186:758": [
    "avatars",
    "avatar",
-   "5080be54"
+   "a9ca9b00"
   ],
   "670:119": [
    "avatars",
    "avatar-group",
-   "ec73cc4"
+   "a9640f27"
   ],
   "1209:243": [
    "avatars",
@@ -663,7 +665,7 @@
   "948:649": [
    "list",
    "notification-item",
-   "bda46a2e"
+   "e609e77a"
   ],
   "948:650": [
    "list",
@@ -678,7 +680,7 @@
   "949:921": [
    "list",
    "timeline-item",
-   "d6e89c1"
+   "ff445c13"
   ],
   "1211:317": [
    "list",
@@ -703,7 +705,7 @@
   "687:254": [
    "badges",
    "counter",
-   "afe8c64"
+   "79261486"
   ],
   "743:246": [
    "badges",
@@ -938,12 +940,12 @@
   "964:1554": [
    "nav-bar",
    "support-chat",
-   "b6f6e3e3"
+   "d8f39eb7"
   ],
   "962:2732": [
    "nav-bar",
    "chat-header",
-   "a3723971"
+   "2fa33dbd"
   ],
   "962:2786": [
    "nav-bar",
@@ -973,7 +975,7 @@
   "974:3524": [
    "nav-bar",
    "apps-menu",
-   "4681816d"
+   "242affd0"
   ],
   "968:2698": [
    "nav-bar",
@@ -983,7 +985,7 @@
   "971:2714": [
    "nav-bar",
    "app-item",
-   "710d2556"
+   "87f0ef6d"
   ],
   "977:48930": [
    "nav-bar",
@@ -998,7 +1000,7 @@
   "977:49655": [
    "nav-bar",
    "bookmark-form",
-   "fb26a223"
+   "d4ec8689"
   ],
   "1211:550": [
    "nav-bar",
@@ -1063,7 +1065,7 @@
   "1060:183": [
    "charts",
    "chart-tooltip",
-   "41ed45e4"
+   "83a90387"
   ],
   "1061:115": [
    "charts",
@@ -1098,7 +1100,7 @@
   "1063:221": [
    "charts",
    "chart-card",
-   "558a9500"
+   "d9d619eb"
   ],
   "1088:4758": [
    "charts",
@@ -1138,7 +1140,7 @@
   "1089:5035": [
    "charts",
    "chart-ring",
-   "bdb04573"
+   "e5b4fff2"
   ],
   "1089:5144": [
    "charts",
@@ -1223,7 +1225,7 @@
   "1159:58": [
    "attendance",
    "work-time-scale",
-   "a3de7d43"
+   "d3c8bf49"
   ],
   "1160:178": [
    "attendance",
@@ -1338,7 +1340,7 @@
   "868:628": [
    "post",
    "post",
-   "878aba93"
+   "3e7722be"
   ],
   "925:4515": [
    "post",
@@ -1365,6 +1367,16 @@
    "banner",
    "85c6f784"
   ],
+  "1415:2510": [
+   "widgets",
+   "home-banner",
+   "7b1b30ef"
+  ],
+  "1415:2202": [
+   "widgets",
+   "day-segment",
+   "7ec587f8"
+  ],
   "870:183": [
    "widgets",
    "widget-attendance",
@@ -1373,7 +1385,7 @@
   "870:217": [
    "widgets",
    "widget-weather",
-   "33c0ed3f"
+   "b6d18ced"
   ],
   "870:239": [
    "widgets",
@@ -1398,7 +1410,7 @@
   "882:593": [
    "widgets",
    "apps-card",
-   "2334be28"
+   "fb6cabd8"
   ],
   "1211:690": [
    "widgets",
@@ -1406,5 +1418,5 @@
    "b70bb316"
   ]
  },
- "at": "2026-11-18T06:29:52.395Z"
+ "at": "2026-12-02T06:44:43.763Z"
 }

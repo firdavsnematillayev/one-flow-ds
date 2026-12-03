@@ -1,6 +1,6 @@
 // Выгрузка токенов DS v2 из Figma → tokens.json (только чтение).
 // Запуск: use_figma в файле tlHFo5v7I0fXFxtlAApApw, вставить весь текст.
-// Возвращает { hash, length, json }: json — содержимое references/tokens.json,
+// Возвращает { marker, hash, len, json }: json — содержимое references/tokens.json (текстовые стили, эффекты, сетки, стили анимации),
 // hash — FNV-1a от JSON.stringify(json) (сверка с локальным файлом: node scripts/build-tokens.mjs --hash).
 // Формат значения: строка HEX / число / ссылка "{коллекция:имя}"; у colors и layout — массив по режимам,
 // одинаковое во всех режимах значение пишется одной строкой.
@@ -25,7 +25,7 @@ const out = {
   meta: {
     source: 'Figma tlHFo5v7I0fXFxtlAApApw «design systems v2»',
     exported: new Date().toISOString().slice(0, 10),
-    note: 'Ссылка {коллекция:имя}. colors: [Light, Dark, Light · contrast, Dark · contrast]; layout: [Desktop, Tablet, Mobile]; brand: [One Flow, Client example]. Шкала brand — цвет бренда клиента (white-label): клиентский режим держит ту же светлоту, что One Flow на каждом шаге, поэтому роли сохраняют контраст.',
+    note: 'Ссылка {коллекция:имя}. colors: [Light, Dark, Light · contrast, Dark · contrast]; layout: [Desktop, Tablet, Mobile]; brand: [One Flow, Client example]. Шкала brand в Figma имеет режим клиента (Client example), но в продукте цвета под клиента не меняются (решение владельца DS, 2026-11-24): в коде используется только режим One Flow. animations — стили анимации Figma Motion.',
     modes: {}
   }
 };
@@ -75,6 +75,36 @@ for (const g of await figma.getLocalGridStylesAsync()) {
   out.grids[g.name] = l.pattern === 'GRID' ? { pattern: 'grid', size: l.sectionSize, desc: g.description } : { pattern: 'columns', count: await ref('count'), gutter: await ref('gutterSize'), margin: await ref('offset'), desc: g.description };
 }
 
+// Стили анимации (Figma Motion, группа Motion/…): длительность и кривая — ссылкой на токен motion, если совпали с ним.
+const mv = e => (e && typeof e === 'object' && 'v' in e) ? e.v : e;
+const motionRef = (prefix, v) => { for (const [n, e] of Object.entries(out.motion || {})) if (n.startsWith(prefix) && mv(e) === v) return '{motion:' + n + '}'; return v; };
+const r2 = x => Math.round(x * 100) / 100;
+const curve = e => { const b = e && e.easingFunctionCubicBezier; return b ? motionRef('easing/', 'cubic-bezier(' + [b.x1, b.y1, b.x2, b.y2].map(r2).join(', ') + ')') : (e ? e.type : 'LINEAR'); };
+if (typeof figma.getLocalCustomAnimationStylesAsync !== 'function') throw new Error('Стили анимации недоступны в этом сеансе Figma — выгрузка неполная, tokens.json не обновлять');
+out.animations = {};
+for (const st of await figma.getLocalCustomAnimationStylesAsync()) {
+  const parts = [], durs = [], eases = [];
+  for (const en of st.animationEntries) {
+    const p = en.props, kind = en.name.split('.').pop();
+    durs.push(motionRef('duration/', Math.round(en.duration * 1000))); eases.push(curve(p.easing));
+    if (kind === 'opacity') parts.push({ part: 'opacity', dir: p.type === 'fadeOut' ? 'out' : 'in', from: p.amount });
+    else if (kind === 'scale') parts.push({ part: 'scale', dir: p.type === 'scaleOut' ? 'out' : 'in', from: p.amount });
+    else if (kind === 'position') parts.push({ part: 'position', dir: p.type === 'slide_out' ? 'out' : 'in', side: p.direction, distance: p.distance });
+    else if (kind === 'text_stagger') {
+      const e = { part: 'text-stagger', dir: p.animationDirection, by: p.textDelayGrouping, order: p.textDelayOrder, overlap: p.presetStaggerOverlap };
+      if (p.opacityEnabled) e.opacity = p.opacityAmount;
+      if (p.positionEnabled) { e.side = p.direction; e.distance = p.distance; }
+      if (p.blurEnabled) e.blur = p.blurAmount;
+      if (p.scaleEnabled) e.scale = p.scaleAmount;
+      if (p.rotationEnabled) e.rotation = p.rotationAmount;
+      parts.push(e);
+    } else parts.push({ part: kind, raw: p });
+  }
+  const a = { duration: same(durs) ? durs[0] : durs, easing: same(eases) ? eases[0] : eases, parts };
+  if (st.description) a.desc = st.description;
+  out.animations[st.name] = a;
+}
+
 const s = JSON.stringify(out);
 let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-return { hash: h.toString(16), length: s.length, json: out };
+return { marker: 'TOKENS-EXPORT', hash: h.toString(16).padStart(8, '0'), len: s.length, json: out };

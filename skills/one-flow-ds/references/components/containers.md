@@ -21,15 +21,15 @@
 
 ## Разметка
 ```html
-<aside class="of-drawer" data-enter role="dialog" aria-modal="true" aria-labelledby="dr-t">
+<div class="of-modal-backdrop" id="dr" hidden><aside class="of-drawer" data-size="s" role="dialog" aria-modal="true" aria-labelledby="dr-t">
   <div class="of-drawer__header"><div class="of-drawer__titles"><h2 class="of-drawer__title" id="dr-t">Объяснительная</h2><p class="of-drawer__desc">Опоздание 17 ноября, 09:40</p></div>
-    <button class="of-icon-button" data-style="neutral" data-size="l" data-shape="round" aria-label="Закрыть"><svg class="of-icon"><use href="#i-x-line-24"/></svg></button></div>
+    <button class="of-icon-button" data-style="neutral" data-size="l" data-shape="round" aria-label="Закрыть" data-close><svg class="of-icon"><use href="#i-x-line-24"/></svg></button></div>
   <div class="of-drawer__body">…поля…</div>
-  <div class="of-drawer__footer"><button class="of-button" data-style="neutral-strong" data-size="l" data-shape="round">Отмена</button><button class="of-button" data-size="l" data-shape="round">Отправить</button></div></aside>
+  <div class="of-drawer__footer"><button class="of-button" data-style="neutral-strong" data-size="l" data-shape="round" data-close>Отмена</button><button class="of-button" data-size="l" data-shape="round">Отправить</button></div></aside></div>
 <div class="of-accordion"><details class="of-accordion__item" open><summary class="of-accordion__head">Отпуск и больничные<svg class="of-icon"><use href="#i-chevron-down-line-20"/></svg></summary>
   <div class="of-accordion__content">…</div></details></div>
 ```
-Положение drawer (справа, на всю высоту, отступ от края) и фон `surface/scrim` под ним задаёт приложение; `data-enter` включает въезд за `duration/base` с `easing/flow`.
+В экране шторка лежит в затемнении: `<div class="of-modal-backdrop" id="…" hidden><aside class="of-drawer" …>` — кит сам ставит её справа на всю высоту (отступ от края `space/8`), открывает по `data-open="id"`, закрывает по `data-close`, Esc и клику по фону, ведёт фокус и движение (Slide from right / Slide to right). Кнопка «Закрыть» — с `data-close`. Просмотр: пары «название — значение» — `.of-definition` в теле шторки (в шторке и окне у неё нет своей подложки — поверхность уже есть). Шторка о человеке: заголовок — что это («Карточка дня», «Командировка»), не имя; первым в теле — `.of-user` (полное имя и должность), под ним `.of-definition`. Несколько блоков в теле идут столбцом с отступом `space/16`. Значения в `.of-definition` (время, даты, суммы) остаются шрифтом компонента — моно для них не включаем.
 
 ## Расхождения в Figma
 1. drawer скруглён со всех сторон (`radius/xl`), хотя выезжает от правого края; отступ от края экрана в DS не задан.

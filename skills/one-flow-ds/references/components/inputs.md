@@ -86,7 +86,7 @@ input высотой 52 + справа кнопки − / +: два icon-button 
 input высотой от 52 (min-height), справа `chevron-down` 24 `label/secondary` (focus — `chevron-up`; read-only — без шеврона). Строка значения: текст через запятую `web/body` (не medium) `label/primary` + плашка «+3»: высота 20, отступы `0 8`, радиус 10, заливка `surface/default` (у outline — `surface/neutral/default`), текст `web/caption-1` `label/secondary`. disabled: значение `label/secondary`, «+3» и шеврон `label/disabled`. Открывает select-menu type=multi.
 
 ## phone-input `765:2417` · phone-input-outline `765:2598`
-input высотой 52. Строка значения (gap 8): код страны `web/body-medium` `label/primary` + `chevron-down` 16 `label/secondary` (gap 2) → разделитель 1 × 16 `outline/default` → номер `web/body-medium`. Пусто — строки нет, виден только заголовок. disabled: код и номер `label/secondary`, шеврон `label/disabled`; read-only — без шеврона.
+input высотой 52 (обновлено 2026-12-02). Заголовок **всегда наверху** — поле не бывает пустым. Строка значения (gap `space/4`): код страны `web/body-medium` `label/primary` — обычный текст, **списка стран, шеврона и разделителя нет** (продукт работает в одной стране, код задаётся один раз свойством Code, +998) → номер `web/body-medium`. В пустом поле после кода стоит маска «00 000 00 00» `label/tertiary`, она исчезает с первой цифрой. Ввод начинается сразу после кода; код нельзя изменить или стереть; вставка принимает номер с кодом и без. focus — каретка 1,5 × 20 `label/brand/brand`; disabled: код `label/secondary`, маска `label/disabled`. Варианта read-only в Figma нет.
 
 ## pin-cell `765:2609` · pin-input `765:2632`
 - **pin-cell:** 48 × 56, `radius/m`, заливка `surface/neutral/default`, цифра `mono/title-3` (22) `label/primary` по центру. state: empty · focus (каретка 2 × 24 `label/brand/brand`, без рамки) · filled · error (`surface/danger-subtle`, цифра `label/danger`) · disabled (цифра `label/disabled`).
@@ -102,7 +102,7 @@ state: uploading — полоса + `x` (отменить) · done — без п
 
 ## Правила (доска «inputs rules (DS2)» `1209:106`)
 - Все поля — один input: заголовок внутри, при вводе поднимается. Select, multi-select, пароль, время, телефон — тот же input с другой иконкой или частью справа.
-- Какое поле: input — одна строка; textarea — несколько строк, от 120 px; select — input с шевроном + select-menu; multi-select — в строке текст и «+3»; search — поиск по списку; number-input — число с − / +; phone-input — код страны в строке значения; pin-input — код из SMS, 4 или 6 ячеек; upload-area — загрузка, список — upload-item.
+- Какое поле: input — одна строка; textarea — несколько строк, от 120 px; select — input с шевроном + select-menu; multi-select — в строке текст и «+3»; search — поиск по списку; number-input — число с − / +; phone-input — код страны текстом в строке значения, без выбора страны; pin-input — код из SMS, 4 или 6 ячеек; upload-area — загрузка, список — upload-item.
 - input и input-outline — одно поле в двух видах. **В одной форме — один вид**, не смешивать. Серые — на белой карточке; обведённые — на сером фоне страницы и в плотных панелях.
 - Двигается только заголовок; префикс, код страны, чипы, «+3» — на строке значения. Заголовок — существительное без двоеточия. Подсказка формата — в подписи под полем.
 - disabled — нельзя менять сейчас; если нельзя никогда — показываем текстом, без поля.
@@ -129,8 +129,7 @@ state: uploading — полоса + `x` (отменить) · done — без п
 <div class="of-input" data-type="multi" role="combobox" tabindex="0" aria-expanded="false"><span class="of-input__text"><span class="of-input__title">Отделы</span>
   <span class="of-input__row"><span class="of-input__value">Дизайн, Разработка</span><span class="of-input__count">+3</span></span></span><svg class="of-icon of-input__chevron"><use href="#i-chevron-down-line-24"/></svg></div>
 <label class="of-input" data-type="phone"><span class="of-input__text"><span class="of-input__title">Телефон</span><span class="of-input__row">
-  <button class="of-input__country" type="button"><span class="of-input__code">+998</span><svg class="of-icon"><use href="#i-chevron-down-line-16"/></svg></button><span class="of-input__divider"></span>
-  <input class="of-input__value" type="tel" placeholder=" "></span></span></label>
+  <span class="of-input__code">+998</span><input class="of-input__value" type="tel" placeholder="00 000 00 00"></span></span></label>
 <label class="of-search" data-shape="square"><svg class="of-icon"><use href="#i-search-line-20"/></svg><input class="of-search__value" type="search" placeholder="Поиск по сотрудникам">
   <kbd class="of-search__shortcut">/ + SHIFT</kbd><button class="of-search__clear" type="button" aria-label="Очистить"><svg class="of-icon"><use href="#i-x-line-20"/></svg></button></label>
 <div class="of-pin" role="group" aria-label="Код из SMS"><input class="of-pin__cell" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Цифра 1">…</div>
@@ -150,6 +149,6 @@ Select (один вариант) — поле-кнопка, а не `<input read
 5. Каретка у input привязана к `label/brand/brand`, у textarea и search — к `outline/brand` (одинаковый цвет, разные токены); толщина каретки 1.5 у input, 2 у number, phone, pin. В коде каретка браузерная.
 6. **Лишняя тень в фокусе outline-полей.** У search-outline, number-, multi-select-, phone-input-outline в focus на корне непривязанный DROP_SHADOW, а свечение `focus/ring` — ещё и на отдельном слое `focus glow`. В коде — только `focus/ring`.
 7. **multi-select:** в описании «значения — удаляемые чипы, поле растёт в высоту», в компоненте — текст через запятую и «+3» в одну строку. Значение `web/body`, у остальных полей `web/body-medium`. Отступ сверху/снизу 3, радиус «+3» 10, отступы «+3» 8 и gap строки 8 — числами, не токенами.
-8. **phone-input:** gap корня 12 и строки 8 — числами.
+8. **phone-input:** gap корня 12 — числом.
 9. **upload-item:** иконка `file-text` — рисунок 24, уменьшенный до 20 (в коде — родной рисунок 20).
 10. **pin:** ячейка 48 × 56 и gap 8 — числами (токенов размера такой величины нет).
