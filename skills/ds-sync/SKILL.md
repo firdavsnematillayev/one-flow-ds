@@ -7,7 +7,7 @@ description: >
   against the plugin's kit by fingerprint, carries every change into the plugin, verifies it and releases a new version.
   Needs Claude Code with the plugin source folder and edit access to the Figma files.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Обновить плагин по Figma

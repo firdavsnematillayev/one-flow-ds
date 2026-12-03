@@ -228,6 +228,8 @@ for (const m of scan.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+(?:"[^"]*"|'[
   if (attrs.id) { if (IDS.has(attrs.id)) add('error', at, `id="${attrs.id}" повторяется (первый — строка ${lineOf(IDS.get(attrs.id))}): кнопки и подписи найдут не тот элемент`); else IDS.set(attrs.id, at); }
   for (const k of ['data-open', 'data-toast', 'aria-controls', 'aria-labelledby', 'aria-describedby']) if (attrs[k]) for (const id of attrs[k].split(/\s+/).filter(Boolean)) REFS.push({ k, id, at });
   if (kit.length) kitChecks(tag, kit, attrs, at, '');
+  if (kit.includes('of-status') && attrs['data-tone'] === 'brand' && !up.has('of-home-banner__info')) add('error', at, 'статус с тоном brand: фирменный цвет — не статус. Отпуск, командировка, в работе, на согласовании — info; ждёт вашего решения — warning (code-screen.md, «Тон статуса»)');
+  if (tag === 'tr' && ('data-open' in attrs || attrs.tabindex === '0')) add('warning', at, 'строка открывается через tr: экранный диктор не слышит кнопку. Главную ячейку оберни в <button class="of-table__open" type="button" data-open="id">…</button> — клик по строке останется (node scripts/screen.mjs classes of-table__open)');
   if (kit.includes('of-icon-button') && !(attrs['aria-label'] || '').trim()) add('error', at, 'кнопка-иконка без aria-label — у неё нет ни названия, ни подсказки. Напиши aria-label="Что делает кнопка": кит покажет его подсказкой');
   // одно главное действие на блок: шапка страницы, футер окна, диалога, шторки
   if (kit.includes('of-button') && (!attrs['data-style'] || attrs['data-style'] === 'primary')) { const box = stack.slice(0, -1).reverse().find(s => s.kitCls.some(c => /^of-(page-header|modal__footer|dialog__actions|drawer__footer|table-toolbar)$/.test(c)));
@@ -262,7 +264,7 @@ for (const m of scan.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+(?:"[^"]*"|'[
 checkText(scan.slice(last), last);
 // ссылки на id: кнопка должна вести к слою, который есть на странице (или создаётся своим скриптом)
 for (const r of REFS) if (!IDS.has(r.id) && !allJs.includes(r.id)) add('error', r.at, `${r.k}="${r.id}": элемента с id="${r.id}" на странице нет — ${r.k === 'data-open' ? 'окно не откроется' : r.k === 'data-toast' ? 'тост не покажется' : r.k === 'aria-controls' ? 'слой не откроется' : 'подпись не прочитается'}`);
-if (/\sdata-picker=/.test(scan) || /data-picker/.test(allJs)) for (const k of ['chevron-left/line-20', 'chevron-right/line-20']) if (icons[k]) usedIcons.add(k); // стрелки календаря, который рисует kit.js
+if (/\sdata-picker=/.test(scan) || /data-picker/.test(allJs)) for (const k of ['chevron-left/line-20', 'chevron-right/line-20', 'chevron-down/line-16']) if (icons[k]) usedIcons.add(k); // стрелки календаря, который рисует kit.js
 // свой скрипт: разметка и стили, собранные в нём, проверяются так же, как в самой странице
 for (const m of src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) { const js = m[1], base = m.index + m[0].indexOf(js); const at = i => base + i;
   for (const c of js.matchAll(/(?<![\w-])of-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*/g)) if (!KNOWN_CLASSES.has(c[0]) && !/^of-(theme|sidebar|date-picker|tip)$/.test(c[0]) && !/(Item|Storage\[?)\(?\s*['"`]$/.test(js.slice(Math.max(0, c.index - 24), c.index)) && js[c.index + c[0].length] !== ':') add('error', at(c.index), `<script>: класса .${c[0]} нет в ките. Разметка компонента: node scripts/screen.mjs classes <слово>`);

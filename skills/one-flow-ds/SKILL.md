@@ -10,7 +10,7 @@ description: >
   page, icons, the code kit with reference pages and the build-and-check script — so it works without Figma and
   without access to the Figma library; for those who design in Figma it also tells where the live library is.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Дизайн-система One Flow (DS v2)

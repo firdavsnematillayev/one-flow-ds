@@ -7,7 +7,7 @@ description: >
   that should be built from the One Flow design system (DS v2) — in Figma or in code (HTML, artifact, prototype).
   Works for designers, developers and product managers making drafts.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Собрать экран из DS v2

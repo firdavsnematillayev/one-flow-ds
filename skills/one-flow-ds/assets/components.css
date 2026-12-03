@@ -488,6 +488,7 @@ button.of-link { margin: 0; padding: 0; border: 0; background: none; } /* дей
    На экране подсказку не размечают: пишется атрибут title="Скачать отчёт" на элементе (иконка-кнопка, обрезанный текст) — kit.js сам показывает .of-tooltip на наведении и фокусе с клавиатуры.
    placement — с какой стороны элемента стоит подсказка (стрелка смотрит на элемент). Появление 200 ms (duration/quick).
    light — на цветном и тёмном фоне и рядом с белыми поверхностями с тенью; dark — на белом фоне. Одна строка, без точки, без действий. */
+.of-tooltip[data-floating] { pointer-events: auto; } /* WCAG 1.4.13: на подсказку можно навести курсор — она не пропадает */
 .of-tooltip { --_bg: var(--surface-elevated); --_ax: 14.5px;
   position: relative; display: inline-flex; align-items: center; box-sizing: border-box; padding: var(--space-8) var(--space-12); border-radius: var(--radius-s);
   background: var(--_bg); color: var(--label-primary); box-shadow: var(--shadow-md); z-index: var(--layer-tooltip);
@@ -1237,7 +1238,15 @@ span.of-calendar__month { cursor: default; } /* заголовок месяца 
 .of-table[data-size="s"] tbody td { height: 44px; font: var(--text-web-subheadline); letter-spacing: var(--tracking-web-subheadline); }
 .of-table tbody tr:is(:hover, [data-state="hover"]) { --_bg: var(--surface-neutral-default); }
 .of-table tbody tr[aria-selected="true"] { --_bg: var(--surface-brand-subtle-default); }
-.of-table tbody tr:is([data-open], [tabindex="0"]) { cursor: pointer; }
+.of-table tbody tr:is([data-open], [tabindex="0"], :has(.of-table__open)) { cursor: pointer; }
+/* Строка открывает карточку: главная ячейка — <button class="of-table__open" data-open="id">…имя…</button>; её ::after растянут на всю строку.
+   Клик по любому месту строки и Enter на кнопке открывают одно и то же; экранный диктор слышит кнопку с именем. Кнопка «Ещё» и флажок лежат выше и строку не открывают. */
+.of-table tbody tr:has(.of-table__open) { position: relative; }
+.of-table__open { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+.of-table__open::after { content: ""; position: absolute; inset: 0; }
+.of-table__open:focus-visible { outline: none; }
+.of-table tbody tr:has(.of-table__open:focus-visible) { outline: 2px solid var(--outline-focus); outline-offset: -2px; }
+.of-table tbody tr:has(.of-table__open) :is(.of-table__actions, .of-checkbox, a[href], button:not(.of-table__open)) { position: relative; z-index: 1; }
 .of-table tbody tr:is([data-open], [tabindex="0"]):focus-visible { outline: 2px solid var(--outline-focus); outline-offset: -2px; }
 .of-table tbody td[data-align="right"] { font-variant-numeric: tabular-nums; }
 .of-table__desc { display: block; font: var(--text-web-subheadline); letter-spacing: var(--tracking-web-subheadline); color: var(--label-secondary); overflow: hidden; text-overflow: ellipsis; }
@@ -1275,7 +1284,8 @@ thead .of-table__num { font: var(--text-web-subheadline-medium); letter-spacing:
 .of-table-bulk .of-icon-button[data-style="ghost"] { --_fg: var(--label-inverse); --_fg-hover: var(--label-inverse); --_bg-hover: var(--surface-glass-neutral); --_bg-pressed: var(--surface-glass-neutral); }
 /* наведение на крестик в Figma не нарисовано; серый фон ghost на тёмной панели прятал белый крестик (1.11:1) — взят полупрозрачный белый surface/glass/neutral */
 .of-table-card > .of-table-bulk { position: sticky; bottom: var(--space-24); align-self: center; }
-.of-table-card > .of-empty { padding: var(--space-32) 0; } /* пустое состояние внутри карточки таблицы; отступ в DS не задан */
+.of-table-card > .of-empty { padding: var(--space-48) 0; } /* пустое состояние вместо таблицы: шапка и фильтры остаются, заголовков колонок и подвала нет */
+.of-widget > .of-empty { padding: var(--space-32) 0; } /* в компактном виджете */
 .of-table-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); flex-wrap: wrap; }
 .of-table-footer__size { display: flex; align-items: center; gap: var(--space-8); font: var(--text-web-subheadline); letter-spacing: var(--tracking-web-subheadline); color: var(--label-secondary); }
 .of-table-footer__range { margin-right: var(--space-8); font-variant-numeric: tabular-nums; }
@@ -1892,8 +1902,8 @@ button.of-chart-legend-item { cursor: pointer; }
      [of-chart-legend] график [<p class="of-chart-card__note">…</p>]</section>
    Заголовок — показатель, подзаголовок — период и источник. loading — of-skeleton data-type="block" высотой графика; нет данных и ошибка — of-empty m по центру той же высоты. */
 .of-chart-card { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; padding: var(--space-20) var(--space-24) var(--space-24); border-radius: var(--radius-xl); background: var(--surface-default); }
-.of-chart-card__header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-12) var(--space-16); } /* в узкой карточке (3–4 колонки) переключатель вида уходит под заголовок, а не сжимает его */
-.of-chart-card__text { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.of-chart-card__header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-12) var(--space-16); } /* переключатель вида стоит справа, заголовок переносится на 2 строки, а не сжимает его; уже 120 px под текст не остаётся (карточка 3 колонки) — переключатель уходит вниз */
+.of-chart-card__text { flex: 1 1 120px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 /* Вид «График | Таблица»: у пунктов сегмента aria-controls на две панели карточки —
      <div class="of-chart-card__view" id="att-chart">[of-chart-legend] of-chart-plot | of-chart-split</div>
      <div class="of-chart-card__view of-table-scroll" id="att-table" hidden><table class="of-table" data-size="s">…</table></div>
@@ -2572,7 +2582,7 @@ div.of-attendance-day:hover:not([data-state="hover"]) { --_bg: transparent; }
    Для таблицы — .of-table-card, для графика — .of-chart-card, для виджета главной — .of-widget, для пары «название — значение» — .of-definition. */
 .of-card { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; padding: var(--space-24); border-radius: var(--radius-xl); background: var(--surface-default); color: var(--label-primary); }
 .of-card__title { margin: 0; font: var(--text-web-headline); letter-spacing: var(--tracking-web-headline); color: var(--label-primary); }
-.of-card__head { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.of-card__head { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; } /* 4 px — пара «название + пояснение» читается одним блоком (Polaris 8, Carbon 0 + интерлиньяж) */
 .of-card__desc { margin: 0; font: var(--text-web-subheadline); letter-spacing: var(--tracking-web-subheadline); color: var(--label-secondary); }
 
 /* ===================== сетка страницы ===================== */

@@ -8,7 +8,9 @@
      пункты [role="menuitemradio"] и [role="menuitemcheckbox"] отмечаются сами, меню шлёт событие change;
    - окно, диалог и шторка: [data-open="id"] открывает #id (.of-modal-backdrop), [data-close] / Esc / клик по фону закрывают; фокус встаёт в первое поле, Tab ходит только внутри окна,
      после закрытия фокус возвращается на кнопку, которая открыла (если это был пункт меню — на кнопку меню); диалог поверх окна встаёт выше него в любом месте разметки;
-   - строка таблицы и любой не-кнопочный элемент с [data-open] или tabindex="0" нажимаются с клавиатуры (Enter, пробел);
+   - строка таблицы открывается кнопкой .of-table__open в главной ячейке (CSS растягивает её на строку); старый способ — tr[data-open] / tabindex="0" — тоже нажимается Enter и пробелом;
+   - календарь у поля даты: название месяца — кнопка выбора месяца (month-picker), PageUp/PageDown — месяц, с Shift — год, data-start="month" — сразу выбор месяца;
+   - подсказка появляется через 200 ms (соседняя — сразу), уходит через 200 ms, на неё можно навести курсор;
    - тост: кнопка [data-toast="id"] или ofKit.toast(id) показывает тост из .of-toast-region (снизу по центру, один за раз, 5 секунд, на наведении и фокусе таймер стоит; тост с ошибкой сам не уходит);
    - несохранённые данные: перед закрытием окна крестиком, Esc или кликом по фону идёт событие of:before-close — e.preventDefault() оставит окно открытым; ofKit.close(id) закрывает без вопроса;
    - из своего скрипта: ofKit.open(id), ofKit.close(id), ofKit.popup(id, true|false, кнопка), ofKit.toast(id), ofKit.toast(id, false); события of:open и of:close на слое
@@ -179,22 +181,29 @@
   var fmtDate = function (d) { return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); };
   var parseDate = function (s) { var m = /^\s*(\d{2})\.(\d{2})\.(\d{4})\s*$/.exec(s || ''); if (!m) return null; var d = new Date(+m[3], +m[2] - 1, +m[1]); return d.getMonth() === +m[2] - 1 && d.getDate() === +m[1] ? d : null; };
   var sameDay = function (a, b) { return !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); };
-  var dp = { el: null, field: null, view: null };
+  var dp = { el: null, field: null, view: null, mode: 'days' };
+  var MON3 = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
   var dateInput = function (f) { return f ? f.querySelector('.of-input__value') : null; };
   var arrow = function (step, label, name) { return '<button class="of-icon-button" data-style="ghost" data-size="s" data-shape="round" type="button" tabindex="-1" data-step="' + step + '" aria-label="' + label + '"><svg class="of-icon"><use href="#i-' + name + '-line-20"/></svg></button>'; };
   function drawPicker() { var f = dp.field, inp = dateInput(f), sel = parseDate(inp && inp.value), today = new Date(), v = dp.view, min = parseDate(f.getAttribute('data-min')), max = parseDate(f.getAttribute('data-max'));
+    if (dp.mode === 'months') { dp.el.setAttribute('data-type', 'month'); var y = v.getFullYear(), ms = '';
+      for (var m = 0; m < 12; m++) { var first = new Date(y, m, 1), last = new Date(y, m + 1, 0), off2 = (min && last < min) || (max && first > max), stM = off2 ? 'disabled' : sel && sel.getFullYear() === y && sel.getMonth() === m ? 'selected' : today.getFullYear() === y && today.getMonth() === m ? 'current' : '';
+        ms += '<button class="of-month" type="button" tabindex="-1" data-month="' + m + '" aria-label="' + MONTHS[m] + ' ' + y + '"' + (stM ? ' data-state="' + stM + '"' : '') + (off2 ? ' disabled' : '') + '>' + MON3[m] + '</button>'; }
+      dp.el.innerHTML = '<div class="of-calendar__head"><span class="of-picker__year" aria-live="polite">' + y + '</span>' + arrow(-12, 'Предыдущий год', 'chevron-left') + arrow(12, 'Следующий год', 'chevron-right') + '</div><div class="of-months">' + ms + '</div>'; return; }
+    dp.el.removeAttribute('data-type');
     var shift = (v.getDay() + 6) % 7, days = new Date(v.getFullYear(), v.getMonth() + 1, 0).getDate(), d = new Date(v.getFullYear(), v.getMonth(), 1 - shift), cells = '';
     for (var i = 0, n = Math.ceil((shift + days) / 7) * 7; i < n; i++) { var dis = (min && d < min) || (max && d > max), on = sameDay(d, sel);
       var st = on ? 'selected' : dis ? 'disabled' : sameDay(d, today) ? 'today' : d.getMonth() !== v.getMonth() ? 'outside' : i % 7 > 4 ? 'weekend' : '';
       cells += '<button class="of-calendar__day" type="button" tabindex="-1" data-date="' + fmtDate(d) + '"' + (st ? ' data-state="' + st + '"' : '') + (dis ? ' disabled' : '') + (on ? ' aria-pressed="true"' : '') + (sameDay(d, today) ? ' aria-current="date"' : '') + '>' + d.getDate() + '</button>';
       d.setDate(d.getDate() + 1); }
-    dp.el.innerHTML = '<div class="of-calendar"><div class="of-calendar__head"><span class="of-calendar__month" aria-live="polite">' + MONTHS[v.getMonth()] + ' ' + v.getFullYear() + '</span>' + arrow(-1, 'Предыдущий месяц', 'chevron-left') + arrow(1, 'Следующий месяц', 'chevron-right') + '</div>' +
+    dp.el.innerHTML = '<div class="of-calendar"><div class="of-calendar__head"><button class="of-calendar__month" type="button" tabindex="-1" data-mode="months" aria-live="polite" aria-label="' + MONTHS[v.getMonth()] + ' ' + v.getFullYear() + ', выбрать месяц">' + MONTHS[v.getMonth()] + ' ' + v.getFullYear() + '<svg class="of-icon"><use href="#i-chevron-down-line-16"/></svg></button>' + arrow(-1, 'Предыдущий месяц', 'chevron-left') + arrow(1, 'Следующий месяц', 'chevron-right') + '</div>' +
       '<div class="of-calendar__grid" role="grid">' + WD.map(function (w, k) { return '<span class="of-calendar__wd"' + (k > 4 ? ' data-weekend' : '') + '>' + w + '</span>'; }).join('') + cells + '</div></div>'; }
   function openPicker(f) { var inp = dateInput(f); if (!inp || inp.disabled || inp.readOnly) return;
     if (!dp.el) { dp.el = doc.createElement('div'); dp.el.className = 'of-picker'; dp.el.id = 'of-date-picker'; dp.el.setAttribute('role', 'dialog'); dp.el.setAttribute('aria-label', 'Выбор даты'); dp.el.setAttribute('data-anchor', 'start'); dp.el.hidden = true; }
     if (dp.field === f && !dp.el.hidden && dp.el.getAttribute('data-motion') !== 'pop-out') return;
     var host = f.closest('.of-modal-backdrop') || doc.querySelector('.of-app') || doc.body; if (dp.el.parentNode !== host) host.appendChild(dp.el);
-    closePopups(openPopups().filter(function (p) { return p.contains(f); })); dp.field = f; var s = parseDate(inp.value) || new Date(); dp.view = new Date(s.getFullYear(), s.getMonth(), 1); drawPicker(); setPopup(dp.el, true, f); }
+    closePopups(openPopups().filter(function (p) { return p.contains(f); })); dp.field = f; var s = parseDate(inp.value) || new Date(); dp.view = new Date(s.getFullYear(), s.getMonth(), 1); dp.mode = !parseDate(inp.value) && f.getAttribute('data-start') === 'month' ? 'months' : 'days'; drawPicker(); setPopup(dp.el, true, f); }
+  function stepPicker(n) { dp.view = new Date(dp.view.getFullYear(), dp.view.getMonth() + n, 1); drawPicker(); place(dp.el); }
   function pickDate(s) { var inp = dateInput(dp.field); if (!inp) return; inp.value = s; native(inp, 'input'); native(inp, 'change'); setPopup(dp.el, false); inp.focus(); }
   doc.addEventListener('input', function (e) { var t = e.target; if (dp.el && !dp.el.hidden && dp.field && dp.field.contains(t)) { var d = parseDate(t.value); if (d) { dp.view = new Date(d.getFullYear(), d.getMonth(), 1); drawPicker(); } } });
 
@@ -211,15 +220,24 @@
     if (x < edge) { x = Math.max(edge, cx - 20); pl += '-start'; } else if (x + w > html.clientWidth - edge) { x = Math.min(html.clientWidth - edge - w, cx + 20 - w); pl += '-end'; } /* стрелка у края стоит в 20 px от угла — она смотрит в центр элемента */
     tip.el.setAttribute('data-placement', pl); tip.el.style.left = Math.round(x) + 'px'; tip.el.style.top = Math.round(up ? r.top - gap - h : r.bottom + gap) + 'px'; enter(tip.el, 'fade-in'); }
   var tipHost = function (t) { return t && t.closest ? t.closest('[title], [data-tip], .of-icon-button[aria-label]') : null; };
-  doc.addEventListener('mouseover', function (e) { var el = tipHost(e.target); if (el === tip.by) return; hideTip(); if (el && !tip.el || el && !tip.el.contains(el)) showTip(el); });
-  doc.addEventListener('focusin', function (e) { var el = tipHost(e.target); if (el && el.matches(':focus-visible') && !el.matches('input, textarea')) { hideTip(); showTip(el); } });
-  doc.addEventListener('focusout', hideTip); doc.addEventListener('mousedown', hideTip); html.addEventListener('mouseleave', hideTip);
+  /* наведение (доска tooltips: «Появление 200 ms, без задержки при переходе между соседними иконками»): показ через duration/quick (200), уход — тоже через 200; на подсказку можно перевести курсор; соседняя подсказка сразу после прошлой — без задержки; фокус с клавиатуры — сразу (WCAG 1.4.13) */
+  var tipT = { show: 0, hide: 0, last: 0 }, msOf = function (v, d) { var n = parseFloat(getComputedStyle(html).getPropertyValue(v)); return isNaN(n) ? d : n; };
+  var clearTipT = function () { clearTimeout(tipT.show); clearTimeout(tipT.hide); };
+  var hideTipNow = function () { clearTipT(); if (tip.el && !tip.el.hidden) tipT.last = Date.now(); hideTip(); };
+  doc.addEventListener('mouseover', function (e) { if (tip.el && tip.el.contains(e.target)) { clearTimeout(tipT.hide); return; } var el = tipHost(e.target); if (el && el === tip.by) { clearTimeout(tipT.hide); return; }
+    clearTimeout(tipT.show); if (!el) { if (tip.by) { clearTimeout(tipT.hide); tipT.hide = setTimeout(hideTipNow, msOf('--duration-quick', 200)); } return; }
+    var quick = (tip.el && !tip.el.hidden) || Date.now() - tipT.last < msOf('--duration-base', 320);
+    var go = function () { clearTimeout(tipT.hide); if (tip.el && !tip.el.hidden) tipT.last = Date.now(); hideTip(); showTip(el); };
+    if (quick) go(); else tipT.show = setTimeout(go, msOf('--duration-quick', 200)); });
+  doc.addEventListener('focusin', function (e) { var el = tipHost(e.target); if (el && el.matches(':focus-visible') && !el.matches('input, textarea')) { clearTipT(); hideTip(); showTip(el); } });
+  doc.addEventListener('focusout', hideTipNow); doc.addEventListener('mousedown', function (e) { if (!(tip.el && tip.el.contains(e.target))) hideTipNow(); }); html.addEventListener('mouseleave', hideTipNow);
 
   var skipClick = 0; /* выбор с клавиатуры на кнопке не должен тут же открыть слой заново */
   doc.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target : e.target.parentElement; if (!t) return;
     if (dp.el && dp.el.contains(t)) { var day = t.closest('.of-calendar__day'), st = t.closest('[data-step]');
-      if (day && !day.disabled) pickDate(day.getAttribute('data-date')); else if (st) { dp.view = new Date(dp.view.getFullYear(), dp.view.getMonth() + (+st.getAttribute('data-step')), 1); drawPicker(); place(dp.el); } return; }
+      var mon = t.closest('.of-month'), md = t.closest('[data-mode]');
+      if (day && !day.disabled) pickDate(day.getAttribute('data-date')); else if (mon && !mon.disabled) { dp.view = new Date(dp.view.getFullYear(), +mon.getAttribute('data-month'), 1); dp.mode = 'days'; drawPicker(); place(dp.el); } else if (md) { dp.mode = 'months'; drawPicker(); place(dp.el); } else if (st) stepPicker(+st.getAttribute('data-step')); return; }
     var pf = t.closest('.of-input[data-picker]'); if (pf) { openPicker(pf); return; }
     var sch = t.closest('[data-scheme]'); if (sch) { scheme = sch.getAttribute('data-scheme'); store.set('of-theme', scheme); applyTheme(); return; }
     var op = t.closest('[data-open]'); if (op) { e.preventDefault(); if (!off(op)) openLayer(byId(op.getAttribute('data-open')), op); return; }
@@ -278,6 +296,7 @@
     var enter2 = k === 'Enter' || k === ' ', down = k === 'ArrowDown', up = k === 'ArrowUp';
     /* поле даты */
     var pf = typing && t.closest('.of-input[data-picker]'); if (pf && down) { e.preventDefault(); openPicker(pf); return; }
+    if (pf && dp.el && !dp.el.hidden && dp.field === pf && (k === 'PageUp' || k === 'PageDown')) { e.preventDefault(); stepPicker((k === 'PageUp' ? -1 : 1) * (e.shiftKey || dp.mode === 'months' ? 12 : 1)); return; } /* PageUp / PageDown — месяц, с Shift — год */
     /* список выбора */
     var cb = t.closest && t.closest('[aria-controls][aria-haspopup="listbox"], .of-input[role="combobox"][aria-controls]'), list = cb && byId(cb.getAttribute('aria-controls'));
     if (list && !off(cb)) { var open = !list.hidden && list.getAttribute('data-motion') !== 'pop-out', os = optionsOf(list), cur = os.indexOf(list.querySelector('[role="option"][data-active]'));
