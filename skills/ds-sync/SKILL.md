@@ -7,7 +7,7 @@ description: >
   against the plugin's kit by fingerprint, carries every change into the plugin, verifies it and releases a new version.
   Needs Claude Code with the plugin source folder and edit access to the Figma files.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Обновить плагин по Figma
@@ -36,6 +36,7 @@ metadata:
 
 - **Токены и стили**: забрать ответ из журнала — `node scripts/grab-figma-result.cjs <журнал .jsonl> TOKENS-EXPORT references/tokens.json` (сверяет хэш), затем `node scripts/build-tokens.mjs` (собирает `tokens.css`, `typography.css`, `motion.css`) и `node scripts/build-preview.mjs`. Новый стиль анимации — добавить его применение в `assets/kit.js` или компонент, если он для слоя кита.
 - **Иконки**: выгрузку (`grab-figma-result.cjs`) дописать в `assets/icons.json`, затем `node scripts/build-icons.mjs` и `node scripts/build-icons.mjs --hash`.
+- **Вся библиотека иконок** (если в Icons OneFlow добавили наборы): `scripts/export-icons-library.figma.js` → `scripts/parse-icon-chunk.cjs` → `node scripts/build-icons.mjs --library <выгрузка.json>` (порядок — в начале скрипта). Иконки кита из `icons.json` в библиотеке не перезаписываются.
 - **Компонент изменился или появился**:
   1. `scripts/export-components.figma.js` с его id → обновить `references/components/<страница>.md` (анатомия, токены по состояниям, расхождения).
   2. Обновить блок в `assets/components.css`.

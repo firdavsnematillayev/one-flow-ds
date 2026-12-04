@@ -7,7 +7,7 @@
 //   node scripts/screen.mjs build <файл.html> --artifact  то же + <файл>.artifact.html — страница для публикации артифактом (без <html>/<head>/<body>)
 //   node scripts/screen.mjs serve <файл.built.html> [порт] открыть собранный экран в браузере: http://localhost:8791/
 //   node scripts/screen.mjs classes [слово]              какие классы .of-* есть в ките: разметка из комментария и готовый образец
-//   node scripts/screen.mjs icons [слово]                какие иконки есть
+//   node scripts/screen.mjs icons [слово]                какие иконки есть (вся библиотека Icons OneFlow, «кит» — иконки компонентов и частые)
 //
 // Исходник экрана — фрагмент: необязательные <title> и <style> (только раскладка, только var(--…)), затем разметка.
 // CSS кита в исходник не копируется и не пересказывается — его подставляет build. Сборка с ошибками не выполняется.
@@ -23,7 +23,14 @@ const [, , cmd, ...args] = process.argv;
 // ---------- что есть в ките ----------
 const tokensCss = A('tokens.css'), typoCss = A('typography.css'), motionCss = A('motion.css'), compCss = A('components.css');
 const kitCss = tokensCss + '\n' + typoCss + '\n' + motionCss + '\n' + compCss;
-const icons = JSON.parse(A('icons.json'));
+const icons = JSON.parse(A('icons.json')); // иконки кита: компоненты DS и частые иконки продукта
+// вся библиотека Icons OneFlow (9 694 имени): assets/icons-library/<первая буква>.json, список имён — index.json; части читаются по мере надобности
+const LIB = join(root, 'assets', 'icons-library'), libPart = {};
+const libIndex = existsSync(join(LIB, 'index.json')) ? JSON.parse(readFileSync(join(LIB, 'index.json'), 'utf8')) : {};
+const iconSvg = k => { if (icons[k]) return icons[k]; const p = /[a-z]/.test(k[0]) ? k[0] : '0';
+  if (!(p in libPart)) libPart[p] = existsSync(join(LIB, p + '.json')) ? JSON.parse(readFileSync(join(LIB, p + '.json'), 'utf8')) : {}; return libPart[p][k]; };
+const iconVariants = n => libIndex[n] || Object.keys(icons).filter(k => k.startsWith(n + '/')).map(k => k.split('/')[1]);
+const iconNames = () => [...new Set(Object.keys(libIndex).concat(Object.keys(icons).map(k => k.split('/')[0])))].sort();
 const KNOWN_CLASSES = new Set([...compCss.matchAll(/\.(of-[a-zA-Z0-9_-]+)/g)].map(m => m[1]).concat([...typoCss.matchAll(/\.(text-[a-zA-Z0-9_-]+)/g)].map(m => m[1])));
 for (const m of compCss.matchAll(/class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (/^of-[a-zA-Z0-9_-]+$/.test(c)) KNOWN_CLASSES.add(c); // классы-метки из разметки в комментариях кита (без своего правила CSS)
 const KNOWN_VARS = new Set([...kitCss.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map(m => m[1]));
@@ -48,8 +55,10 @@ const FREE_ATTRS = new Set(['data-span', 'data-param', 'data-picker', 'data-min'
 
 if (cmd === 'classes' || cmd === 'icons') {
   const q = (args[0] || '').toLowerCase();
-  if (cmd === 'icons') { const names = {}; for (const k of Object.keys(icons)) { const [n, v] = k.split('/'); (names[n] = names[n] || []).push(v); }
-    for (const [n, v] of Object.entries(names)) if (n.includes(q)) console.log(n + '  ' + v.join(' ')); process.exit(0); }
+  if (cmd === 'icons') { const kit = new Set(Object.keys(icons).map(k => k.split('/')[0])); const hit = iconNames().filter(n => n.includes(q));
+    hit.sort((a, b) => (kit.has(b) - kit.has(a)) || (a.length - b.length) || (a < b ? -1 : 1));
+    for (const n of hit.slice(0, q ? 200 : 1e6)) console.log(n + '  ' + iconVariants(n).join(' ') + (kit.has(n) ? '  · кит' : ''));
+    if (q && hit.length > 200) console.log(`… и ещё ${hit.length - 200}: уточните слово`); if (!hit.length) console.log('нет таких иконок — попробуйте слово по-английски, как в tabler.io/icons'); process.exit(0); }
   // разметка компонента — комментарий перед его блоком в components.css
   const blocks = [...compCss.matchAll(/\/\*([\s\S]*?)\*\//g)].map(m => m[1].trim()).filter(c => /class="of-/.test(c));
   if (!q) { console.log([...KNOWN_CLASSES].filter(c => c.startsWith('of-') && !c.includes('__')).sort().join('  ')); process.exit(0); }
@@ -219,8 +228,8 @@ for (const m of scan.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+(?:"[^"]*"|'[
   if (!VOID.has(tag) && !/\/\s*$/.test(m[3])) stack.push({ tag, kit: kit.some(c => !STRUCT.has(c)) || stack.some(s => s.kit), kitCls: kit });
   if ('data-brand' in attrs) add('error', at, 'data-brand: цвета под клиента не меняются — клиента показывают логотип и название');
   if (tag === 'use') { const h = attrs.href || attrs['xlink:href'] || ''; const im = h.match(/^#i-(.+)-(line|solid)-(16|20|24)$/);
-    if (im) { const key = im[1] + '/' + im[2] + '-' + im[3]; if (icons[key]) usedIcons.add(key); else { const have = Object.keys(icons).filter(k => k.startsWith(im[1] + '/')).map(k => k.split('/')[1]);
-      add('error', at, `иконки ${h} нет в ките` + (have.length ? ` — у «${im[1]}» есть: ${have.join(', ')}` : ` — похожие: ${[...new Set(Object.keys(icons).map(k => k.split('/')[0]))].filter(n => n.includes(im[1].split('-')[0])).slice(0, 8).join(', ') || 'нет'} (node scripts/screen.mjs icons <слово>). Если подходящей нет: в Figma-библиотеке Icons OneFlow есть почти все иконки Tabler (tabler.io/icons) — попросите владельца DS выгрузить нужную в кит; самим не рисовать`)); } }
+    if (im) { const key = im[1] + '/' + im[2] + '-' + im[3]; if (iconSvg(key)) usedIcons.add(key); else { const have = iconVariants(im[1]);
+      add('error', at, `иконки ${h} нет в ките` + (have.length ? ` — у «${im[1]}» есть: ${have.join(', ')}` : ` — похожие: ${iconNames().filter(n => n.includes(im[1].split('-')[0])).slice(0, 8).join(', ') || 'нет'} (node scripts/screen.mjs icons <слово>). В ките вся библиотека Icons OneFlow; подходящей нет — взять ближайшую по смыслу, самим не рисовать`)); } }
     else add('error', at, `<use href="${h}">: иконка пишется #i-<имя>-<line|solid>-<16|20|24>`); }
   if (inSvg && /^(path|circle|rect|line|polyline|polygon|ellipse|g)$/.test(tag) && stack.some(s => s.tag === 'svg' && s.kitCls.includes('of-icon'))) add('error', at, 'иконка нарисована вручную внутри .of-icon — только <use href="#i-имя-line-20"/> (node scripts/screen.mjs icons <слово>)');
   if (SKIP.has(tag) || inSvg) continue;
@@ -264,7 +273,7 @@ for (const m of scan.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+(?:"[^"]*"|'[
 checkText(scan.slice(last), last);
 // ссылки на id: кнопка должна вести к слою, который есть на странице (или создаётся своим скриптом)
 for (const r of REFS) if (!IDS.has(r.id) && !allJs.includes(r.id)) add('error', r.at, `${r.k}="${r.id}": элемента с id="${r.id}" на странице нет — ${r.k === 'data-open' ? 'окно не откроется' : r.k === 'data-toast' ? 'тост не покажется' : r.k === 'aria-controls' ? 'слой не откроется' : 'подпись не прочитается'}`);
-if (/\sdata-picker=/.test(scan) || /data-picker/.test(allJs)) for (const k of ['chevron-left/line-20', 'chevron-right/line-20', 'chevron-down/line-16']) if (icons[k]) usedIcons.add(k); // стрелки календаря, который рисует kit.js
+if (/\sdata-picker=/.test(scan) || /data-picker/.test(allJs)) for (const k of ['chevron-left/line-20', 'chevron-right/line-20', 'chevron-down/line-16']) if (iconSvg(k)) usedIcons.add(k); // стрелки календаря, который рисует kit.js
 // свой скрипт: разметка и стили, собранные в нём, проверяются так же, как в самой странице
 for (const m of src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) { const js = m[1], base = m.index + m[0].indexOf(js); const at = i => base + i;
   for (const c of js.matchAll(/(?<![\w-])of-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*/g)) if (!KNOWN_CLASSES.has(c[0]) && !/^of-(theme|sidebar|date-picker|tip)$/.test(c[0]) && !/(Item|Storage\[?)\(?\s*['"`]$/.test(js.slice(Math.max(0, c.index - 24), c.index)) && js[c.index + c[0].length] !== ':') add('error', at(c.index), `<script>: класса .${c[0]} нет в ките. Разметка компонента: node scripts/screen.mjs classes <слово>`);
@@ -272,7 +281,7 @@ for (const m of src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) { const j
   for (const c of js.matchAll(/\.style\.cssText\b|\.setAttribute\(\s*['"`]style['"`]|\.style\.setProperty\(\s*['"`](?!--)(?:color|background|font|border|box-shadow|outline|opacity|padding|margin)/g)) add('error', at(c.index), `<script>: «${c[0].slice(0, 40)}» — вид из скрипта не задаётся. Меняй класс, атрибут data-* или hidden; свою раскладку — в <style> токенами`);
   for (const c of js.matchAll(/<([a-z0-9]+)\s([^<>]*?\bclass=\\?["']([^"'\\]*\bof-[^"'\\]*)\\?["'][^<>]*)>/g)) { const kit = c[3].split(/\s+/).filter(x => /^of-[a-z0-9_-]+$/.test(x)); if (!kit.length) continue; const attrs = {};
     for (const a of c[2].matchAll(/(data-[a-z-]+)=\\?["']([^"'\\]*)\\?["']/g)) attrs[a[1]] = a[2]; kitChecks(c[1].toLowerCase(), kit, attrs, at(c.index), '<script>: '); } // разметка, которую собирает скрипт, проверяется так же
-  for (const c of js.matchAll(/#i-([a-z0-9-]+?)-(line|solid)-(16|20|24)(?![\w-])/g)) { const key = c[1] + '/' + c[2] + '-' + c[3]; if (icons[key]) usedIcons.add(key); else add('error', at(c.index), `<script>: иконки ${c[0]} нет в ките (node scripts/screen.mjs icons <слово>)`); }
+  for (const c of js.matchAll(/#i-([a-z0-9-]+?)-(line|solid)-(16|20|24)(?![\w-])/g)) { const key = c[1] + '/' + c[2] + '-' + c[3]; if (iconSvg(key)) usedIcons.add(key); else add('error', at(c.index), `<script>: иконки ${c[0]} нет в ките (node scripts/screen.mjs icons <слово>)`); }
   for (const c of js.matchAll(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?![\w-])|\b(?:rgba?|hsla?|oklch)\(/g)) add('error', at(c.index), `<script>: цвет «${c[0]}» задан вручную — цвет меняется классом или атрибутом компонента (data-tone, data-style), не из скрипта`);
   for (const c of js.matchAll(/\.style\.(color|background|backgroundColor|backgroundImage|fontSize|fontFamily|fontWeight|lineHeight|border[A-Za-z]*|boxShadow|outline|opacity|padding[A-Za-z]*|margin[A-Za-z]*)\s*=/g)) add('error', at(c.index), `<script>: .style.${c[1]} — вид из скрипта не задаётся. Меняй класс, атрибут data-* или hidden; свою раскладку — в <style> токенами`);
   for (const c of js.matchAll(/style=\\?["']([^"'\\]*)/g)) for (const d of c[1].split(';')) { const k = d.indexOf(':'); if (k < 0 || /\$\{/.test(d) && /^\s*(width|height|left|top|flex|--[a-z-]+)\s*:/.test(d)) continue; checkDecl(d.slice(0, k).trim().toLowerCase(), d.slice(k + 1).trim(), at(c.index), '<script> style=""', false, { marked: '' }); }
@@ -296,7 +305,7 @@ if (errs.length) { console.log('Не собрано: сначала исправ
 // ---------- сборка ----------
 const oi = args.indexOf('-o'); const out = oi > -1 ? args[oi + 1] : file.replace(/\.html$/, '') + '.built.html';
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">';
-const sprite = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">' + [...usedIcons].sort().map(k => { const svg = icons[k]; const vb = svg.match(/viewBox="([^"]+)"/)[1];
+const sprite = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">' + [...usedIcons].sort().map(k => { const svg = iconSvg(k); const vb = svg.match(/viewBox="([^"]+)"/)[1];
   return `<symbol id="i-${k.replace('/', '-')}" viewBox="${vb}" fill="none">${svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</symbol>`; }).join('') + '</svg>';
 let markup = body.replace(/<title>[\s\S]*?<\/title>/gi, '').replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->\s*/g, '').trim(); // пояснения из шаблона в готовый файл не идут
 const kitOut = kitCss.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*\n+/g, '\n').trim(); // в готовый файл кит идёт без комментариев с разметкой — они нужны только при сборке
