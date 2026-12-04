@@ -220,7 +220,7 @@ for (const m of scan.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+(?:"[^"]*"|'[
   if ('data-brand' in attrs) add('error', at, 'data-brand: цвета под клиента не меняются — клиента показывают логотип и название');
   if (tag === 'use') { const h = attrs.href || attrs['xlink:href'] || ''; const im = h.match(/^#i-(.+)-(line|solid)-(16|20|24)$/);
     if (im) { const key = im[1] + '/' + im[2] + '-' + im[3]; if (icons[key]) usedIcons.add(key); else { const have = Object.keys(icons).filter(k => k.startsWith(im[1] + '/')).map(k => k.split('/')[1]);
-      add('error', at, `иконки ${h} нет в ките` + (have.length ? ` — у «${im[1]}» есть: ${have.join(', ')}` : ` — похожие: ${[...new Set(Object.keys(icons).map(k => k.split('/')[0]))].filter(n => n.includes(im[1].split('-')[0])).slice(0, 8).join(', ') || 'нет'} (node scripts/screen.mjs icons <слово>)`)); } }
+      add('error', at, `иконки ${h} нет в ките` + (have.length ? ` — у «${im[1]}» есть: ${have.join(', ')}` : ` — похожие: ${[...new Set(Object.keys(icons).map(k => k.split('/')[0]))].filter(n => n.includes(im[1].split('-')[0])).slice(0, 8).join(', ') || 'нет'} (node scripts/screen.mjs icons <слово>). Если подходящей нет: в Figma-библиотеке Icons OneFlow есть почти все иконки Tabler (tabler.io/icons) — попросите владельца DS выгрузить нужную в кит; самим не рисовать`)); } }
     else add('error', at, `<use href="${h}">: иконка пишется #i-<имя>-<line|solid>-<16|20|24>`); }
   if (inSvg && /^(path|circle|rect|line|polyline|polygon|ellipse|g)$/.test(tag) && stack.some(s => s.tag === 'svg' && s.kitCls.includes('of-icon'))) add('error', at, 'иконка нарисована вручную внутри .of-icon — только <use href="#i-имя-line-20"/> (node scripts/screen.mjs icons <слово>)');
   if (SKIP.has(tag) || inSvg) continue;

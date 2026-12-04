@@ -1,4 +1,4 @@
-<!-- СГЕНЕРИРОВАНО из references/rules.json (scripts/build-rules.mjs). Руками не править: текст — дословно с досок Figma, выгрузка 2026-12-02. -->
+<!-- СГЕНЕРИРОВАНО из references/rules.json (scripts/build-rules.mjs). Руками не править: текст — дословно с досок Figma, выгрузка 2026-12-04. -->
 
 > Доска «list rules (DS2)», страница `list`, узел `1211:317`. Если правило расходится с компонентом — действует `components/*.md` (раздел «Расхождения в Figma») и `decisions.md`.
 

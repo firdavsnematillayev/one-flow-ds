@@ -19,7 +19,7 @@
 `[content gap space/12: круг 56 surface/brand-subtle/default с help-circle 24 label/brand/strong · text gap space/2: Title web/body-medium label/primary, Description web/subheadline label/secondary] [actions столбцом gap space/6: button primary m + neutral-strong m на всю ширину, форма default]`.
 Стрелка — скруглённый треугольник сверху по центру (popconfirm стоит под кнопкой).
 
-## Правила (доска «tooltips rules (DS2)» `1209:292`)
+## Правила (доска «tooltips rules (DS2)» `1465:455`)
 - tooltip — короткое пояснение к иконке или обрезанному тексту, при наведении и фокусе; popover — несколько строк, заголовок, действия, по нажатию; popconfirm — быстрое подтверждение на месте: «Удалить строку?».
 - tooltip: до одной строки, без точки; только дополнительная информация — без подсказки интерфейс понятен; не ставим на кнопки с текстом; появление 200 ms (`duration/quick`), без задержки при переходе между соседними иконками.
 - popover: закрывается крестиком, Esc и кликом вне; одно главное действие, не больше двух кнопок; стрелка — когда рядом несколько элементов и надо показать, к чему относится.

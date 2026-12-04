@@ -39,7 +39,7 @@
 - Ячейка 56 × 36, радиус 18, `mono/subheadline` `label/primary`. hover `surface/neutral/default` · selected `surface/brand/brand` + `mono/subheadline-medium` `label/inverse` · disabled `label/disabled`.
 - Панель: отступы 12, gap 8, `radius/xl`, `surface/elevated`, `shadow/lg`. Шапка «Часы / Минуты» `web/caption-1` `label/secondary`. Два столбца (отступы 0 4, gap 2) прокручиваются, между ними линия 1 px `outline/subtle`. step 5 · 15.
 
-## Правила (доска «date picker rules (DS2)» `1211:237`)
+## Правила (доска «date picker rules (DS2)» `1466:16711`)
 - Поле даты — input-outline с иконкой календаря; можно вводить с клавиатуры. Формат даты ДД.ММ.ГГГГ, время ЧЧ:ММ, 24 часа; цифры — JetBrains Mono.
 - date-picker — одна дата, выбор сразу применяется, без кнопок; date-range-picker — период, два месяца, готовые периоды слева по желанию; month-picker — отчёты за месяц; time-picker — время, шаг 5 или 15 минут (15 — встречи и отпуска).
 - Сегодня — синее число и точка под ним. Выходные — красным; недоступные даты — серым, выбрать нельзя. Неделя начинается с понедельника.

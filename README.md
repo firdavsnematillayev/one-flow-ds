@@ -25,7 +25,7 @@
 | Layout guide styles — 3 (`grid/content`, `grid/page`, `grid/8 px`) | `tokens.json` → `grids` |
 | Компоненты всех страниц: анатомия, размеры, состояния | `components/<страница>.md` |
 | Правила использования — доски «rules (DS2)» каждой страницы, 36 досок | `rules/<страница>.md` — дословно, с пометками, где доска расходится с компонентом |
-| Иконки Icons OneFlow — 202 рисунка (125 имён в начертаниях line / solid и размерах 16 / 20 / 24) | `../assets/icons.json` |
+| Иконки Icons OneFlow — 1 575 рисунков (360 имён в начертаниях line / solid и размерах 16 / 20 / 24) | `../assets/icons.json` |
 
 Сверка с Figma — по контрольным суммам (`figma-fingerprint.json`): токены и стили, каждая иконка, каждый компонент, каждая доска правил.
 
@@ -33,7 +33,7 @@
 
 - `tokens.css` + `typography.css` + `motion.css` — все токены DS v2: цвета в 4 режимах (`data-theme="light|dark"`, `data-contrast="more"`), отступы, радиусы, тени, движение, 50 текстовых стилей, 10 стилей анимации (`data-motion="rise"`). Сверены с Figma по хэшу.
 - `components.css` — компоненты всех страниц DS v2 (атомы, молекулы, организмы, шаблоны) и каркас страницы `.of-shell` классами `.of-*`; разметка — в комментариях к каждому блоку и в `references/components/*.md`. Чего в CSS нет — в разделе «Чего пока нет».
-- `icons.svg` — спрайт иконок Icons OneFlow (`<svg class="of-icon"><use href="#i-plus-line-20"/></svg>`), 202 рисунка (125 имён), сверены с библиотекой. Какие имена и размеры есть — `node scripts/screen.mjs icons <слово>`. В экран попадают только использованные — их вставляет сборка.
+- `icons.svg` — спрайт иконок Icons OneFlow (`<svg class="of-icon"><use href="#i-plus-line-20"/></svg>`), 1 575 рисунков (360 имён), сверены с библиотекой. Какие имена и размеры есть — `node scripts/screen.mjs icons <слово>`. В экран попадают только использованные — их вставляет сборка.
 - `logo/` — значок приложения (`logo-app-icon.svg`, по умолчанию в шапке) и знак One Flow (`logo-symbol.svg`) со страницы logo DS v2.
 - `components-preview.html` — образцы всех компонентов со встроенной сверкой с Figma (862 образца × 2 темы). Файл больше 500 КБ: открывать через локальный сервер, например `python3 -m http.server --directory skills/one-flow-ds/assets` → `http://localhost:8000/components-preview.html`. Вверху — «Совпадает с Figma: …» и переключатель темы.
 - `preview.html` — доска токенов со сверкой.

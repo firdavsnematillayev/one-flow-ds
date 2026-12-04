@@ -33,7 +33,7 @@
 Свойства: `tone` neutral · brand · info · success · warning · danger; `size` m · s; `Label`, `Show label`.
 Точка + слово: m — точка 8, gap 8, `web/subheadline`; s — 6, gap 6, `web/caption-1`. Текст `label/primary`. Точка: neutral `label/tertiary` · brand `surface/brand/brand` · info `surface/info` · success `surface/success` · warning `surface/warning` · danger `surface/danger/default`.
 
-## Правила (доска «badges rules (DS2)» `1211:385`)
+## Правила (доска «badges rules (DS2)» `1466:364`)
 - badge — короткая метка: «Черновик», «Новое», роль, тип; counter — число: непрочитанные, количество; status — состояние объекта: точка + слово.
 - subtle — по умолчанию; solid — только когда метка главная в строке (не больше одного-двух на экран).
 - signal (Spark) — только «Новое / Скоро» и счётчик-сигнал, до 24 px, только на светлом; на тёмном сам становится Sky. Не заливка, не кнопка.

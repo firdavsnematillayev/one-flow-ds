@@ -655,7 +655,8 @@ a.of-breadcrumb__item:is(:hover, [data-state="hover"]) { color: var(--label-prim
 /* ===================== page-header ===================== */
 /* <header class="of-page-header"><div class="of-page-header__left">[<button class="of-icon-button" data-style="neutral" data-size="m" data-shape="round" aria-label="Назад">arrow-left 20</button>]
      <div class="of-page-header__titles">[<nav class="of-breadcrumb">…</nav>]<h1 class="of-page-header__title">Сотрудники</h1>[<p class="of-page-header__desc">48 человек в 6 отделах</p>]</div></div>
-     <div class="of-page-header__actions">[<button class="of-button" data-style="neutral">Экспорт</button>]<button class="of-button">Добавить сотрудника</button></div></header>
+     <div class="of-page-header__actions">[<div class="of-segmented" role="radiogroup" aria-label="Период">…</div> — общий период страницы, Show period]
+       [<button class="of-button" data-style="neutral">Экспорт</button>]<button class="of-button">Добавить сотрудника</button></div></header>
    На каждой странице, по ширине контейнера. Одно главное действие справа, не внизу. Отступы 24 / 12 / 8 / 4 — в Figma числами. */
 .of-page-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); min-height: var(--control-m); }
 .of-page-header__left { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
@@ -1027,6 +1028,7 @@ span.of-calendar__month { cursor: default; } /* заголовок месяца 
   font: var(--text-web-subheadline-medium); letter-spacing: var(--tracking-web-subheadline-medium);
   transition: background-color var(--duration-quick) var(--easing-standard), color var(--duration-instant) var(--easing-standard), box-shadow var(--duration-quick) var(--easing-standard); }
 .of-segmented__item > .of-icon { width: var(--icon-s); height: var(--icon-s); }
+.of-segmented__item:has(> .of-icon:only-child) { padding: 0 var(--space-6); } /* пункт-иконка (chart-view-switch labels=icons): квадрат 28; подпись — в aria-label и title */
 .of-segmented[data-size="l"] .of-segmented__item { height: var(--control-m); padding: 0 var(--space-16); font: var(--text-web-body-medium); letter-spacing: var(--tracking-web-body-medium); }
 .of-segmented[data-size="l"] .of-segmented__item > .of-icon { width: var(--icon-m); height: var(--icon-m); }
 .of-segmented__item:is(:hover, [data-state="hover"]):not(:disabled) { --_fg: var(--label-primary); }

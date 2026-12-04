@@ -5,6 +5,7 @@
 ## page-header `942:841`
 Шапка страницы внутри контейнера контента, по его ширине (1104). Горизонтально, между частями — gap 24, по центру, min-height 36.
 `[left gap 12: back — icon-button neutral m round (скрыт) · titles gap 4: breadcrumb (скрыт) · Title web/title-3 label/primary · Description web/subheadline label/secondary (скрыт)] [actions gap 8: secondary — button neutral m default (скрыт) · action — button primary m default]`.
+- `Show period` (2026-12-04): первым в actions — segmented m (`711:341`, «Day | Week | Month»): общий период всей страницы, на линии заголовка справа. Фильтры — ниже шапки, шаг одного графика — в шапке его карточки. Пример — 4-й ряд `.page-header example / all parts`. Код: `.of-segmented` первым ребёнком `.of-page-header__actions`.
 
 ## breadcrumb-item `704:73` · breadcrumb `704:74`
 - Звено: `[icon 16 (обычно home, скрыт)] [Label web/subheadline] [separator chevron-right 16 label/tertiary]`, gap `space/4`.
@@ -26,7 +27,7 @@
 - stacked: сверху `[линия до] [marker] [линия после]` (gap 8), под ними подпись по центру (gap 8); у первого шага нет линии до, у последнего — после.
 - vertical: слева столбец `[marker] [линия, тянется]` (gap 4), справа текст с отступами 4 сверху и 20 снизу, gap 12; шаги друг под другом с gap 4.
 
-## Правила (доска «navigation rules (DS2)» `1211:212`)
+## Правила (доска «navigation rules (DS2)» `1466:17563`)
 - page-header есть на каждой странице: заголовок, при необходимости описание, «назад», крошки и одно главное действие. Главное действие страницы — справа в шапке, не внизу.
 - breadcrumb — только при глубине от трёх уровней; последний пункт — текущая страница, не ссылка; длинную цепочку сокращаем в середине «…» (из описания: больше 4 уровней).
 - pagination — под таблицей справа; слева — «1–10 из 48» и «Строк на странице». Номера: первая, последняя и две рядом с текущей. Меньше 2 страниц — не показывать.

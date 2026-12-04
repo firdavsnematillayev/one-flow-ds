@@ -1,4 +1,4 @@
-<!-- СГЕНЕРИРОВАНО из references/rules.json (scripts/build-rules.mjs). Руками не править: текст — дословно с досок Figma, выгрузка 2026-12-02. -->
+<!-- СГЕНЕРИРОВАНО из references/rules.json (scripts/build-rules.mjs). Руками не править: текст — дословно с досок Figma, выгрузка 2026-12-04. -->
 
 > Доска «attendance rules (DS2)», страница `attendance`, узел `1211:607`. Если правило расходится с компонентом — действует `components/*.md` (раздел «Расхождения в Figma») и `decisions.md`.
 

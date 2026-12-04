@@ -72,7 +72,7 @@
 | chart-heatmap-cell `1090:4981` · chart-scale `1090:4982` | `.of-chart-heat` `data-level` 0–5, `.of-chart-scale` | ячейка `radius/xs`; 0 — `surface/neutral/default`, 1–5 — `chart/1` на 20 / 40 / 60 / 80 / 100 %; hover — кольцо 2 px `label/primary`. Шкала: шаги 20 × 8 r2 через 2, «Меньше / Больше» `web/caption-1`, границы `mono/caption-1` `label/tertiary` |
 | chart-aside-panel `1091:4890` | `.of-chart-aside-panel` | 304, отступы 14 16 16, gap 10, `radius/l`, `surface/neutral/default`: надзаголовок `web/overline` `label/tertiary`, итог (`web/subheadline-medium` + `mono/body-medium`), разделитель `outline/default`, строки состава, вложенные — с отступом 20 |
 | chart-aside-tile `1091:4965` | `.of-chart-aside-tile` | 304, отступы 12 16, gap 12: иконка 36 на `surface/default` (`label/brand/brand`), подпись `web/caption-1`, число `mono/title-3`, две строки пояснения `label/secondary` / `label/tertiary` |
-| chart-view-switch `1091:4998` | `.of-segmented` | «График \| Таблица» — segmented m из кита |
+| chart-view-switch `1091:4998` | `.of-segmented` | `labels=text` — «График \| Таблица», segmented m из кита; `labels=icons` (узкая карточка, 4 колонки) — пункты-иконки `chart-bar` и `table` 16, `aria-label` и `title` «График» / «Таблица», ширина пункта 28 |
 | chart-data-label `1095:7102` | `.of-chart-data-label` `data-tone` | `mono/caption-1-medium`; inverse — плашка `chart/1` + `label/inverse`, on light — `chart/2` + `label/on-signal`, отступы 0 4, `radius/xs` |
 
 ## Раскладка (раздел 4)
